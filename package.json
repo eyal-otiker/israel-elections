@@ -1,0 +1,15 @@
+{
+  "name": "israel-elections",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Israeli Knesset election results, stored in MongoDB",
+  "scripts": {
+    "seed": "node seed.js",
+    "build:offline": "node build-offline.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0"
+  }
+}

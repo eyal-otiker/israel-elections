@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Israel Election Results by Knesset</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Israel Election Results</h1>
+  <p class="sub">Choose a Knesset election, or a party, to see the results.</p>
+
+  <div class="tabs">
+    <button id="tabElection" class="on">By election</button>
+    <button id="tabParty">By party</button>
+  </div>
+
+  <!-- "By election" view -->
+  <div class="card" id="electionPicker">
+    <label for="electionSelect">Election</label>
+    <div class="pick">
+      <button id="olderButton" aria-label="Older election">‹</button>
+      <select id="electionSelect"></select>
+      <button id="newerButton" aria-label="Newer election">›</button>
+    </div>
+  </div>
+  <div class="card" id="electionOut"></div>
+
+  <!-- "By party" view -->
+  <div class="card" id="partyCard" hidden>
+    <label for="partySelect">Party</label>
+    <select id="partySelect" class="full"></select>
+    <div class="tabs small">
+      <button id="viewBars" class="on">Bars</button>
+      <button id="viewGraph">Graph</button>
+    </div>
+    <div id="compareWrap" hidden>
+      <label for="compareSelect">Compare with (optional)</label>
+      <select id="compareSelect" class="full"></select>
+    </div>
+    <div id="partyOut"></div>
+  </div>
+
+  <p class="note">Seat results are out of 120. Turnout and vote totals for 1949–2022 come from the Central Elections Committee figures; 2026 figures are from the Israel Democracy Institute’s table of the Central Elections Committee results. Data as of Nov 29, 2026.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

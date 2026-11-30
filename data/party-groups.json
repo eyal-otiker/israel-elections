@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "likud",
+    "order": 1,
+    "name": "Likud (including joint lists)",
+    "members": ["Likud", "Likud–Yisrael Beiteinu", "Likud–Gesher–Tzomet"]
+  },
+  {
+    "_id": "labor",
+    "order": 2,
+    "name": "Labor movement (Mapai, Alignment, Labor and joint lists)",
+    "members": ["Mapai", "Alignment", "Labor", "Labor–Meimad", "One Israel", "Zionist Union", "Labor–Gesher", "Labor–Gesher–Meretz"]
+  },
+  {
+    "_id": "religious-zionism",
+    "order": 3,
+    "name": "Religious Zionism / Religious Zionist Party",
+    "members": ["Religious Zionism", "Religious Zionist Party"]
+  }
+]
