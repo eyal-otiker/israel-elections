@@ -12,10 +12,20 @@ written into the page itself.
 | `build-offline.js` | Writes `public/data.js`, the offline copy (`npm run build:offline`) |
 | `data/elections.json` | One document per election → collection `elections` |
 | `data/party-groups.json` | Party lines the "By party" view groups together → collection `partyGroups` |
-| `public/index.html` | Page layout only |
-| `public/style.css` | Styles (light and dark) |
-| `public/app.js` | Loads the data and draws the page, including the Bader-Ofer seat calculation |
-| `public/data.js` | Generated offline copy, used only when the server can't be reached |
+| `public/index.html` | All the page's HTML, including `<template>`s for repeated rows |
+| `public/style.css` | All the styles (light and dark) |
+| `public/js/main.js` | Entry point: loads the data, fills the pickers, connects the buttons |
+| `public/js/election-view.js` | The "By election" view |
+| `public/js/party-view.js` | The "By party" view (bars and graph) |
+| `public/js/bader-ofer.js` | The seat calculation (Bader-Ofer method) |
+| `public/js/format.js` | Number/date formatting and election rules |
+| `public/js/dom.js` | Helpers that fill the page from the templates |
+| `public/js/state.js` | Data shared by the views |
+| `public/data.js` | Generated offline copy, used only when the API can't be reached |
+
+The JavaScript never builds HTML or CSS: it only fills in text and shows or hides parts of
+`index.html`. The page uses JavaScript modules, so it must be opened through a web server
+(`npm start`), not by double-clicking `index.html`.
 
 API: `/api/elections`, `/api/elections/:knesset`, `/api/party-groups`.
 

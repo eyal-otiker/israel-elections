@@ -5,18 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Israel Election Results by Knesset</title>
 <link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
 <main>
   <h1>Israel Election Results</h1>
-  <p class="sub">Choose a Knesset election, or a party, to see the results.</p>
+  <p class="sub">Choose a Knesset election, or a party, to see the results.<span id="dataSource"></span></p>
 
   <div class="tabs">
     <button id="tabElection" class="on">By election</button>
     <button id="tabParty">By party</button>
   </div>
 
-  <!-- "By election" view -->
+  <p class="card" id="loadError" hidden></p>
+
+  <!-- ================= "By election" view ================= -->
   <div class="card" id="electionPicker">
     <label for="electionSelect">Election</label>
     <div class="pick">
@@ -25,9 +28,56 @@
       <button id="newerButton" aria-label="Newer election">›</button>
     </div>
   </div>
-  <div class="card" id="electionOut"></div>
 
-  <!-- "By party" view -->
+  <div class="card" id="electionOut" hidden>
+    <h2 id="electionTitle"></h2>
+    <div class="date" id="electionDate"></div>
+    <div class="stats">
+      <div class="stat"><b id="turnout"></b><span>Turnout</span></div>
+      <div class="stat"><b id="validVotes"></b><span>Valid votes</span></div>
+      <div class="stat"><b id="registeredVoters"></b><span>Registered voters</span></div>
+    </div>
+    <div class="outcome" id="outcome"></div>
+
+    <h3>Seats won (out of 120)</h3>
+    <div id="seatBars"></div>
+    <p class="note" id="partialNote" hidden>Showing the leading parties only (<span id="partialSeats"></span> of 120 seats).</p>
+
+    <h3 class="section">Lists that missed the electoral threshold</h3>
+    <div id="thresholdRows"></div>
+    <p class="note" id="thresholdNote"></p>
+
+    <h3 class="section">Calculations</h3>
+    <div id="summaryRows"></div>
+
+    <h3 class="section levels">How the seats were calculated</h3>
+    <!-- Elections with vote counts: the full Bader-Ofer calculation -->
+    <div id="levelsCounted">
+      <div class="lvl"><b>1. Full mandates</b><div id="level1Rows"></div></div>
+      <div class="lvl">
+        <b>2. Surplus seats by surplus-vote agreements</b>
+        <p>Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.</p>
+        <p id="agreements"></p>
+        <div id="level2Rows"></div>
+      </div>
+      <div class="lvl"><b>3. Separating the parties from the agreements</b><div id="level3Rows"></div></div>
+      <p class="note">
+        <span id="countingNote"></span>
+        The page repeats the Bader-Ofer calculation from the vote counts; <span id="matchResult"></span>
+        <span id="countingSource"></span>
+      </p>
+    </div>
+    <!-- Elections without vote counts: how the method works -->
+    <div id="levelsGeneric">
+      <div class="lvl"><b>1. Full mandates</b><p>Each list’s votes ÷ votes per seat; the whole number is its full mandates.</p></div>
+      <div class="lvl"><b>2. Surplus seats by surplus-vote agreements</b><p>Remaining seats go one at a time to the list or agreement pair with the highest votes ÷ (seats held + 1).</p></div>
+      <div class="lvl"><b>3. Separating the parties from the agreements</b><p>A pair’s seats are divided between its two parties by the same method.</p></div>
+      <p class="note">Figures for this election are not added yet.<span id="preBaderOfer"> This election is before the Bader-Ofer law, so these levels may not apply to it.</span></p>
+    </div>
+  </div>
+
+  <!-- ================= "By party" view ================= -->
+  <!-- Elements marked bars-only / graph-only are shown only in that mode (see style.css). -->
   <div class="card" id="partyCard" hidden>
     <label for="partySelect">Party</label>
     <select id="partySelect" class="full"></select>
@@ -35,15 +85,52 @@
       <button id="viewBars" class="on">Bars</button>
       <button id="viewGraph">Graph</button>
     </div>
-    <div id="compareWrap" hidden>
+    <div id="compareWrap" class="graph-only">
       <label for="compareSelect">Compare with (optional)</label>
       <select id="compareSelect" class="full"></select>
     </div>
-    <div id="partyOut"></div>
+
+    <div id="partyOut">
+      <h2 id="partyTitle"></h2>
+      <div class="date bars-only">Seats won in each election it appears in</div>
+      <div class="date graph-only">Seats won in each election (out of 120)</div>
+      <div class="stats">
+        <div class="stat"><b id="partyCount"></b><span>Elections with seats</span></div>
+        <div class="stat"><b id="partyPeak"></b><span>Peak (<span id="partyPeakDate"></span>)</span></div>
+        <div class="stat"><b id="partyLatest"></b><span>Latest (<span id="partyLatestDate"></span>)</span></div>
+      </div>
+
+      <div class="bars-only">
+        <div id="partyBars"></div>
+        <p class="note">Only elections where the party appears in the results on this page are shown. A missing election means it won no seats or did not run, or, for 1951, 1955, 1961 and 1965–1988, is not among the leading parties listed. Small text is the list it ran under that year. Click a row to open that election.</p>
+      </div>
+
+      <div class="graph-only">
+        <div id="chartWrap" class="chart-wrap">
+          <svg class="chart" viewBox="0 0 720 340" width="100%" role="img" aria-label="Seats by election">
+            <g id="chartPlot"></g>
+            <circle id="ring" r="8" fill="none" stroke-width="2.5" visibility="hidden"></circle>
+          </svg>
+          <div id="tip" class="tip" hidden><b id="tipParty"></b><span id="tipListLine"><br>List: <span id="tipList"></span></span><br><span id="tipDate"></span><br><b><span id="tipSeats"></span> seats</b> · <span id="tipPercent"></span>% of the Knesset</div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="note">Each dot is one election; hover or tap a dot for details. A dashed line means the party was not in the results of the election(s) in between: it won no seats or did not run, or, for 1951, 1955, 1961 and 1965–1988, is not among the leading parties listed.</p>
+      </div>
+    </div>
   </div>
 
   <p class="note">Seat results are out of 120. Turnout and vote totals for 1949–2022 come from the Central Elections Committee figures; 2026 figures are from the Israel Democracy Institute’s table of the Central Elections Committee results. Data as of Nov 29, 2026.</p>
 </main>
-<script src="app.js"></script>
+
+<!-- Repeated pieces, copied by js/dom.js -->
+<template id="barTemplate">
+  <div class="row"><span><span class="bar-label"></span><small class="list" hidden></small></span><div class="track"><div class="fill"></div></div><span class="n"><span class="bar-seats"></span><small class="bar-percent"></small></span></div>
+</template>
+<template id="rowTemplate">
+  <div class="crow"><span></span><b></b></div>
+</template>
+<template id="legendTemplate">
+  <span><i></i><span class="legend-name"></span></span>
+</template>
 </body>
 </html>

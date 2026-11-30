@@ -24,6 +24,11 @@
 
 /* ---------- Page ---------- */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* "By party" view: show only the parts for the current mode */
+#partyCard:not(.graph-mode) .graph-only,
+#partyCard.graph-mode .bars-only { display: none; }
 body {
   margin: 0;
   background: var(--bg);
