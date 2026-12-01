@@ -27,7 +27,8 @@ written into the page itself.
 | `public/data.js` | Generated offline copy, used only when the API can't be reached |
 
 The JavaScript never builds HTML or CSS: it only fills in text and shows or hides parts of
-`index.html`. The page uses JavaScript modules, so it must be opened through a web server
+`index.html`. All styling is in `style.css`: the JavaScript never sets a style. (Seat bars are
+`<meter>` elements, given only a value and a maximum.) The page uses JavaScript modules, so it must be opened through a web server
 (`npm start`), not by double-clicking `index.html`.
 
 API: `/api/elections`, `/api/elections/:knesset`, `/api/party-groups`.

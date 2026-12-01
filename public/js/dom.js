@@ -72,7 +72,10 @@ export function seatBar({ label, list, seats, maxSeats, electionIndex }) {
     small.textContent = list;
     small.hidden = false;
   }
-  find(bar, '.fill').style.width = (seats / maxSeats * 100) + '%';
+  // A <meter>: its value out of the longest bar's seats; style.css draws it.
+  const meter = /** @type {HTMLMeterElement} */ (find(bar, 'meter'));
+  meter.max = maxSeats;
+  meter.value = seats;
   find(bar, '.bar-seats').textContent = String(seats);
   find(bar, '.bar-percent').textContent = seatPercent(seats) + '%';
   if (electionIndex !== undefined) {

@@ -91,20 +91,20 @@ function showPartyGraph() {
   for (let k = 0; k <= 4; k++) {
     const v = yMax / 4 * k;
     nodes.push(svgElement('line', { class: 'grid', x1: left, x2: W - right, y1: y(v), y2: y(v) }));
-    nodes.push(svgElement('text', { class: 'axis', x: left - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11 }, v));
+    nodes.push(svgElement('text', { class: 'axis y-label', x: left - 8, y: y(v) + 4 }, v));
   }
   for (let year = 1950; year <= 2020; year += 10) {
-    nodes.push(svgElement('text', { class: 'axis', x: xYear(year), y: H - 12, 'text-anchor': 'middle', 'font-size': 11 }, year));
+    nodes.push(svgElement('text', { class: 'axis x-label', x: xYear(year), y: H - 12 }, year));
   }
 
   series.forEach((results, n) => {
     // Lines between elections; dashed when the party is missing from the election(s) in between.
     for (let i = 1; i < results.length; i++) {
       const a = results[i - 1], b = results[i];
-      /** @type {Record<string, string | number>} */
-      const attrs = { class: 'series' + n, x1: x(a.election.date), y1: y(a.seats), x2: x(b.election.date), y2: y(b.seats), 'stroke-width': 2.5 };
-      if (b.index - a.index !== -1) attrs['stroke-dasharray'] = '5 5';
-      nodes.push(svgElement('line', attrs));
+      const gap = b.index - a.index !== -1;   // "gap" makes the line dashed (style.css)
+      nodes.push(svgElement('line', {
+        class: `series${n}${gap ? ' gap' : ''}`, x1: x(a.election.date), y1: y(a.seats), x2: x(b.election.date), y2: y(b.seats),
+      }));
     }
     // A dot per election, a bigger invisible circle that is easy to tap, and the seat count above it.
     results.forEach(r => {
@@ -115,7 +115,7 @@ function showPartyGraph() {
         'data-n': lines[n].name, 'data-l': r.list, 'data-d': r.election.date, 'data-s': r.seats,
       }));
       if (results.length <= 12) {
-        nodes.push(svgElement('text', { class: 'value', x: cx, y: cy - 9, 'text-anchor': 'middle', 'font-size': 11 }, r.seats));
+        nodes.push(svgElement('text', { class: 'value', x: cx, y: cy - 9 }, r.seats));
       }
     });
   });
@@ -130,11 +130,13 @@ function showPartyGraph() {
 
 export function hideTooltip() {
   $('tip').hidden = true;
-  $('ring').setAttribute('visibility', 'hidden');
+  $('ring').classList.remove('on');
 }
 
+
 /**
- * Shows the tooltip for the dot under the mouse (or tapped), or hides it anywhere else on the chart.
+ * Shows the details of the dot under the mouse (or tapped) in the chart's corner, and rings the dot;
+ * hides them anywhere else on the chart.
  * @param {Element} pointed
  */
 export function updateTooltip(pointed) {
@@ -144,7 +146,7 @@ export function updateTooltip(pointed) {
   const ring = $('ring'), tip = $('tip');
   ring.setAttribute('cx', target.getAttribute('cx') ?? '');
   ring.setAttribute('cy', target.getAttribute('cy') ?? '');
-  ring.setAttribute('visibility', 'visible');
+  ring.classList.add('on');
 
   // The dot's data, set in showPartyGraph: party line, list name, date and seats.
   const { n: party = '', l: list = '', d: date = '', s: seatText = '0' } = target.dataset;
@@ -156,13 +158,4 @@ export function updateTooltip(pointed) {
   setText('tipSeats', seats);
   setText('tipPercent', seatPercent(seats));
   tip.hidden = false;
-
-  // Centre the tooltip over the dot, keep it inside the chart, and flip it below the dot near the top.
-  const wrap = $('chartWrap').getBoundingClientRect(), dot = target.getBoundingClientRect();
-  const half = tip.offsetWidth / 2;
-  const dotX = dot.left - wrap.left + dot.width / 2, dotY = dot.top - wrap.top + dot.height / 2;
-  tip.style.left = Math.max(half, Math.min(wrap.width - half, dotX)) + 'px';
-  const below = dotY - tip.offsetHeight - 14 < 0;
-  tip.style.top = (below ? dotY + 14 : dotY - 14) + 'px';
-  tip.style.transform = below ? 'translate(-50%,0)' : 'translate(-50%,-100%)';
 }
