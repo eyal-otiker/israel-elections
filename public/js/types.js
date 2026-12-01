@@ -41,8 +41,6 @@
  * @property {number} validVotes
  * @property {ListVotes[]} lists              Lists that passed the threshold
  * @property {[string, string][]} [agreements] Surplus agreement pairs, by party name
- * @property {ListVotes[]} [missedThreshold]  Lists under the threshold
- * @property {string} [missedThresholdNote]
  * @property {string} [note]
  * @property {string} [source]
  */

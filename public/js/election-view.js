@@ -51,25 +51,13 @@ function showThreshold(e) {
     ? labelRow('No threshold; a seat needed 1/121 of the valid votes', `${whole(validVotes / (TOTAL_SEATS + 1))} votes`)
     : labelRow('Electoral threshold',
       threshold + '%' + (validVotes ? ` = ${whole(validVotes * threshold / 100)} votes` : ''))];
-  /** @type {string} */
-  let noteText;
 
-  if (!c) {
-    noteText = 'The lists under the threshold are not added yet for this election.';
-  } else {
+  if (c) {
     const wasted = c.validVotes - sum(c.lists, 'votes');
     rows.push(labelRow('Total votes for lists under the threshold',
       `${whole(wasted)} (${(wasted / c.validVotes * 100).toFixed(1)}% of valid votes)`));
-    if (c.missedThreshold) {
-      const sorted = c.missedThreshold.slice().sort((a, b) => b.votes - a.votes);
-      rows.push(...sorted.map(m => labelRow(m.party, whole(m.votes))));
-      noteText = c.missedThresholdNote || '';
-    } else {
-      noteText = 'List-by-list figures are not added yet; only the total is known.';
-    }
   }
   $('thresholdRows').replaceChildren(...rows);
-  setText('thresholdNote', noteText);
 }
 
 /**

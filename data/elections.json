@@ -852,70 +852,7 @@
         ]
       ],
       "note": "",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 20th Knesset.",
-      "missedThreshold": [
-        {
-          "party": "Yachad (Eli Yishai)",
-          "votes": 125158
-        },
-        {
-          "party": "Green Leaf",
-          "votes": 47180
-        },
-        {
-          "party": "The Arab List",
-          "votes": 4301
-        },
-        {
-          "party": "The Greens",
-          "votes": 2992
-        },
-        {
-          "party": "Kulanu Chaverim Na Nach",
-          "votes": 2493
-        },
-        {
-          "party": "And in Their Merit (Haredi women)",
-          "votes": 1802
-        },
-        {
-          "party": "Al-Amal for Change",
-          "votes": 1385
-        },
-        {
-          "party": "The Pirates – White Ballot",
-          "votes": 895
-        },
-        {
-          "party": "Parach–Netz",
-          "votes": 823
-        },
-        {
-          "party": "Team of the People (temporary)",
-          "votes": 761
-        },
-        {
-          "party": "Or",
-          "votes": 502
-        },
-        {
-          "party": "Dignified Rent",
-          "votes": 423
-        },
-        {
-          "party": "Economy Party (Goldstein brothers)",
-          "votes": 337
-        },
-        {
-          "party": "Supporters of the Democratura Party",
-          "votes": 242
-        },
-        {
-          "party": "Social Leadership",
-          "votes": 223
-        }
-      ],
-      "missedThresholdNote": "One more list, Defend Our Children, was cancelled after all its candidates resigned and got 0 votes. List names are my translation of the committee’s Hebrew list."
+      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 20th Knesset."
     }
   },
   {
@@ -1200,92 +1137,6 @@
           "The Green Movement–Meimad"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "The Green Movement–Meimad",
-          "votes": 27737
-        },
-        {
-          "party": "Gil (Pensioners)",
-          "votes": 17571
-        },
-        {
-          "party": "Ale Yarok",
-          "votes": 13132
-        },
-        {
-          "party": "The Greens",
-          "votes": 12378
-        },
-        {
-          "party": "Yisrael Hazaka",
-          "votes": 6722
-        },
-        {
-          "party": "Tzabar",
-          "votes": 4752
-        },
-        {
-          "party": "Koah LeHashpi’a",
-          "votes": 3696
-        },
-        {
-          "party": "Da’am Workers Party",
-          "votes": 2645
-        },
-        {
-          "party": "Yisrael HaMithadeshet",
-          "votes": 2572
-        },
-        {
-          "party": "Holocaust Survivors and Grown-Up Green Leaf Party",
-          "votes": 2346
-        },
-        {
-          "party": "Leader",
-          "votes": 1887
-        },
-        {
-          "party": "Tzomet",
-          "votes": 1520
-        },
-        {
-          "party": "Koah HaKesef",
-          "votes": 1008
-        },
-        {
-          "party": "Man’s Rights in the Family Party",
-          "votes": 921
-        },
-        {
-          "party": "HaYisraelim",
-          "votes": 856
-        },
-        {
-          "party": "Or",
-          "votes": 815
-        },
-        {
-          "party": "Ahrayut",
-          "votes": 802
-        },
-        {
-          "party": "Brit Olam",
-          "votes": 678
-        },
-        {
-          "party": "Lev LaOlim",
-          "votes": 632
-        },
-        {
-          "party": "Lazuz",
-          "votes": 623
-        },
-        {
-          "party": "Lehem",
-          "votes": 611
-        }
-      ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -1417,84 +1268,6 @@
           "Hadash",
           "Balad"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "The Greens",
-          "votes": 47595
-        },
-        {
-          "party": "Ale Yarok",
-          "votes": 40353
-        },
-        {
-          "party": "Jewish National Front",
-          "votes": 24824
-        },
-        {
-          "party": "Tafnit",
-          "votes": 18753
-        },
-        {
-          "party": "Atid Ehad",
-          "votes": 14005
-        },
-        {
-          "party": "Hetz",
-          "votes": 10113
-        },
-        {
-          "party": "Shinui",
-          "votes": 4675
-        },
-        {
-          "party": "Justice for All",
-          "votes": 3819
-        },
-        {
-          "party": "Da’am Workers Party",
-          "votes": 3692
-        },
-        {
-          "party": "Herut – The National Movement",
-          "votes": 2387
-        },
-        {
-          "party": "HaLev",
-          "votes": 2163
-        },
-        {
-          "party": "Brit Olam",
-          "votes": 2011
-        },
-        {
-          "party": "Lev",
-          "votes": 1765
-        },
-        {
-          "party": "Lehem",
-          "votes": 1381
-        },
-        {
-          "party": "Tzomet",
-          "votes": 1342
-        },
-        {
-          "party": "The New Zionism",
-          "votes": 1278
-        },
-        {
-          "party": "Oz LaAniyim",
-          "votes": 1214
-        },
-        {
-          "party": "Arab National Party",
-          "votes": 738
-        },
-        {
-          "party": "Leader",
-          "votes": 580
-        }
       ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
@@ -1643,64 +1416,6 @@
           "Hadash",
           "Balad"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Ale Yarok",
-          "votes": 37855
-        },
-        {
-          "party": "Herut – The National Movement",
-          "votes": 36202
-        },
-        {
-          "party": "Progressive National Alliance",
-          "votes": 20571
-        },
-        {
-          "party": "The Greens",
-          "votes": 12833
-        },
-        {
-          "party": "Yisrael Aheret",
-          "votes": 7144
-        },
-        {
-          "party": "Ahavat Yisrael",
-          "votes": 5468
-        },
-        {
-          "party": "Tzomet",
-          "votes": 2023
-        },
-        {
-          "party": "Centre Party",
-          "votes": 1961
-        },
-        {
-          "party": "Da’am Workers Party",
-          "votes": 1925
-        },
-        {
-          "party": "Citizen and State",
-          "votes": 1566
-        },
-        {
-          "party": "Man’s Rights in the Family Party",
-          "votes": 1284
-        },
-        {
-          "party": "Lahava",
-          "votes": 1181
-        },
-        {
-          "party": "Za’am",
-          "votes": 894
-        },
-        {
-          "party": "Leader",
-          "votes": 833
-        }
       ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
@@ -1878,72 +1593,6 @@
           "Third Way"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Pnina Rosenblum",
-          "votes": 44953
-        },
-        {
-          "party": "Pensioners",
-          "votes": 37525
-        },
-        {
-          "party": "Ale Yarok",
-          "votes": 34029
-        },
-        {
-          "party": "Third Way",
-          "votes": 26290
-        },
-        {
-          "party": "The Greens",
-          "votes": 13292
-        },
-        {
-          "party": "Tikva",
-          "votes": 7366
-        },
-        {
-          "party": "Casino Party",
-          "votes": 6540
-        },
-        {
-          "party": "Lev LaOlim",
-          "votes": 6311
-        },
-        {
-          "party": "Negev Party",
-          "votes": 4324
-        },
-        {
-          "party": "Tzomet",
-          "votes": 4128
-        },
-        {
-          "party": "Natural Law Party",
-          "votes": 2924
-        },
-        {
-          "party": "Progressive Center Party",
-          "votes": 2797
-        },
-        {
-          "party": "Da’am Workers Party",
-          "votes": 2151
-        },
-        {
-          "party": "New Arab Party",
-          "votes": 2042
-        },
-        {
-          "party": "Justice for All",
-          "votes": 1257
-        },
-        {
-          "party": "Moreshet Avot",
-          "votes": 1164
-        }
-      ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2076,44 +1725,6 @@
           "Third Way"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Unity for the Defence of New Immigrants",
-          "votes": 22741
-        },
-        {
-          "party": "Gil",
-          "votes": 14935
-        },
-        {
-          "party": "Progressive Confederation",
-          "votes": 13983
-        },
-        {
-          "party": "Telem Emuna",
-          "votes": 12737
-        },
-        {
-          "party": "Settlement Party",
-          "votes": 5533
-        },
-        {
-          "party": "Yamin Yisrael",
-          "votes": 2845
-        },
-        {
-          "party": "Man’s Rights in the Family Party",
-          "votes": 2338
-        },
-        {
-          "party": "Ta’al",
-          "votes": 2087
-        },
-        {
-          "party": "Da’am Workers Party",
-          "votes": 1351
-        }
-      ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2237,68 +1848,6 @@
           "Pensioners, Immigrants and Senior Citizens",
           "Movement of Mortgage Victims, the Homeless and Veterans"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Tehiya",
-          "votes": 31957
-        },
-        {
-          "party": "Progressive List for Peace",
-          "votes": 24181
-        },
-        {
-          "party": "New Liberal Party",
-          "votes": 16669
-        },
-        {
-          "party": "Geulat Yisrael",
-          "votes": 12851
-        },
-        {
-          "party": "Da",
-          "votes": 11697
-        },
-        {
-          "party": "Pensioners, Immigrants and Senior Citizens",
-          "votes": 8327
-        },
-        {
-          "party": "Movement of Mortgage Victims, the Homeless and Veterans",
-          "votes": 5962
-        },
-        {
-          "party": "Pikanti",
-          "votes": 3750
-        },
-        {
-          "party": "Torah VeAretz",
-          "votes": 3708
-        },
-        {
-          "party": "On Wheels",
-          "votes": 3355
-        },
-        {
-          "party": "Women’s Party",
-          "votes": 2886
-        },
-        {
-          "party": "Hatikva",
-          "votes": 2053
-        },
-        {
-          "party": "Natural Law Party",
-          "votes": 1734
-        },
-        {
-          "party": "Tali",
-          "votes": 1336
-        },
-        {
-          "party": "Tzipor",
-          "votes": 523
-        }
       ],
       "note": "Three agreements had no effect because a list in each pair missed the 1.5% threshold.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -2461,56 +2010,6 @@
           "Yemenite Association"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Pensioners",
-          "votes": 16674
-        },
-        {
-          "party": "Meimad",
-          "votes": 15783
-        },
-        {
-          "party": "Derekh Aretz",
-          "votes": 4253
-        },
-        {
-          "party": "LeOrr Movement",
-          "votes": 4182
-        },
-        {
-          "party": "Movement for Social Justice",
-          "votes": 3222
-        },
-        {
-          "party": "Yishai – Tribal Israel Together",
-          "votes": 2947
-        },
-        {
-          "party": "Movement for Moshavim",
-          "votes": 2838
-        },
-        {
-          "party": "Tarshish",
-          "votes": 1654
-        },
-        {
-          "party": "Silent Power",
-          "votes": 1579
-        },
-        {
-          "party": "Movement for Discharged Soldiers",
-          "votes": 1018
-        },
-        {
-          "party": "Yemenite Association",
-          "votes": 909
-        },
-        {
-          "party": "Unity",
-          "votes": 446
-        }
-      ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2667,52 +2166,6 @@
           "Tehiya–Tzomet"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Aryeh Eliav",
-          "votes": 15348
-        },
-        {
-          "party": "Handicapped Organisation",
-          "votes": 12329
-        },
-        {
-          "party": "Movement for the Renewal of Social Zionism",
-          "votes": 5876
-        },
-        {
-          "party": "Aliyah and Youth Movement",
-          "votes": 5794
-        },
-        {
-          "party": "Shiluv",
-          "votes": 5499
-        },
-        {
-          "party": "Independence",
-          "votes": 4887
-        },
-        {
-          "party": "National Organisation for the Defence of the Tenant",
-          "votes": 3195
-        },
-        {
-          "party": "Development and Peace",
-          "votes": 2430
-        },
-        {
-          "party": "Has Mas",
-          "votes": 1472
-        },
-        {
-          "party": "Movement for the Homeland",
-          "votes": 1415
-        },
-        {
-          "party": "Amkha",
-          "votes": 733
-        }
-      ],
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2824,92 +2277,6 @@
           "Shinui",
           "Ratz"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Poalei Agudat Yisrael",
-          "votes": 17090
-        },
-        {
-          "party": "Independent Liberals",
-          "votes": 11764
-        },
-        {
-          "party": "United Arab List",
-          "votes": 11590
-        },
-        {
-          "party": "Development and Peace",
-          "votes": 10823
-        },
-        {
-          "party": "Left Camp of Israel",
-          "votes": 8691
-        },
-        {
-          "party": "Arab Brotherhood List",
-          "votes": 8304
-        },
-        {
-          "party": "List for Aliyah",
-          "votes": 6992
-        },
-        {
-          "party": "Kach",
-          "votes": 5128
-        },
-        {
-          "party": "Independence",
-          "votes": 4710
-        },
-        {
-          "party": "One Israel",
-          "votes": 3726
-        },
-        {
-          "party": "Arab Citizens’ List",
-          "votes": 2596
-        },
-        {
-          "party": "Pensioners’ List",
-          "votes": 2404
-        },
-        {
-          "party": "Unity Party",
-          "votes": 1293
-        },
-        {
-          "party": "Ya’ad",
-          "votes": 1228
-        },
-        {
-          "party": "Otzma",
-          "votes": 839
-        },
-        {
-          "party": "Tent Movement",
-          "votes": 545
-        },
-        {
-          "party": "Abolish Income Tax",
-          "votes": 503
-        },
-        {
-          "party": "Amkha",
-          "votes": 460
-        },
-        {
-          "party": "Youth Movement",
-          "votes": 412
-        },
-        {
-          "party": "Council to Rescue the Homeland",
-          "votes": 405
-        },
-        {
-          "party": "Initiative–Independents Movement",
-          "votes": 400
-        }
       ],
       "note": "The Alignment–Independent Liberals and Poalei Agudat Yisrael–Agudat Yisrael agreements had no effect because the Independent Liberals and Poalei Agudat Yisrael missed the 1% threshold.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -3061,44 +2428,6 @@
           "Arab Reform Movement"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Movement for the Renewal of Social Zionism",
-          "votes": 14516
-        },
-        {
-          "party": "Beit Yisrael",
-          "votes": 9505
-        },
-        {
-          "party": "Arab Reform Movement",
-          "votes": 5695
-        },
-        {
-          "party": "Women’s Party",
-          "votes": 5674
-        },
-        {
-          "party": "Kach",
-          "votes": 4396
-        },
-        {
-          "party": "Hofesh",
-          "votes": 2498
-        },
-        {
-          "party": "New Generation",
-          "votes": 1802
-        },
-        {
-          "party": "Zionist Panthers",
-          "votes": 1798
-        },
-        {
-          "party": "Do Kiyum BeTzedek",
-          "votes": 1085
-        }
-      ],
       "note": "Flatto-Sharon’s list won enough votes for two seats but had only one candidate, so it got one seat and the other seat was given by the next highest bid.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
@@ -3223,52 +2552,6 @@
           "Brotherhood Movement",
           "Popular Movement"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Black Panthers",
-          "votes": 13332
-        },
-        {
-          "party": "The League List",
-          "votes": 12811
-        },
-        {
-          "party": "Meri",
-          "votes": 10469
-        },
-        {
-          "party": "Movement for Social Equality",
-          "votes": 10202
-        },
-        {
-          "party": "Cooperation and Brotherhood",
-          "votes": 9949
-        },
-        {
-          "party": "Blue White Panthers",
-          "votes": 5945
-        },
-        {
-          "party": "Brotherhood Movement",
-          "votes": 4433
-        },
-        {
-          "party": "Israeli Arab List",
-          "votes": 3269
-        },
-        {
-          "party": "Yemenite List",
-          "votes": 3195
-        },
-        {
-          "party": "Socialist Revolution List",
-          "votes": 1201
-        },
-        {
-          "party": "Popular Movement",
-          "votes": 1101
-        }
       ],
       "note": "Three agreements had no effect because a list in each pair missed the 1% threshold.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -3399,20 +2682,6 @@
           "Cooperation and Brotherhood",
           "Progress and Development"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "List for the Land of Israel",
-          "votes": 7591
-        },
-        {
-          "party": "Peace List",
-          "votes": 5138
-        },
-        {
-          "party": "Young Israel",
-          "votes": 2116
-        }
       ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Progress and Development lost a seat because of its agreement: its leftovers were added to Cooperation and Brotherhood’s, and the Free Centre got the seat.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -3548,24 +2817,6 @@
           "Progress and Development"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Movement for Brotherhood",
-          "votes": 11244
-        },
-        {
-          "party": "Peace List",
-          "votes": 5536
-        },
-        {
-          "party": "Nes",
-          "votes": 2135
-        },
-        {
-          "party": "Young Israel",
-          "votes": 1990
-        }
-      ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
@@ -3687,20 +2938,6 @@
           "Cooperation and Brotherhood",
           "Progress and Development"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Progress and Work",
-          "votes": 3561
-        },
-        {
-          "party": "Religious Sephardim List",
-          "votes": 3181
-        },
-        {
-          "party": "Supporters of Democracy",
-          "votes": 335
-        }
       ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -3831,56 +3068,6 @@
           "Mapai",
           "Progress and Development"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Union of North African Immigrants",
-          "votes": 8199
-        },
-        {
-          "party": "Progress and Work",
-          "votes": 4651
-        },
-        {
-          "party": "Independent Faction for Israeli Arabs",
-          "votes": 3818
-        },
-        {
-          "party": "Israeli Arab Labour Party",
-          "votes": 3369
-        },
-        {
-          "party": "Sephardi National Party",
-          "votes": 3133
-        },
-        {
-          "party": "National Union",
-          "votes": 2456
-        },
-        {
-          "party": "Holocaust Handicapped and Injured Faction",
-          "votes": 1765
-        },
-        {
-          "party": "Yemenite Faction",
-          "votes": 1711
-        },
-        {
-          "party": "Independents",
-          "votes": 1611
-        },
-        {
-          "party": "Socialist Union (Bund)",
-          "votes": 1322
-        },
-        {
-          "party": "New Immigrants Front",
-          "votes": 631
-        },
-        {
-          "party": "Third Power",
-          "votes": 594
-        }
       ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. The agreements moved a seat from Mapai to Cooperation and Brotherhood.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -4019,32 +3206,6 @@
           "Progress and Work",
           "Agriculture and Development"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Sephardim and Oriental Communities",
-          "votes": 6994
-        },
-        {
-          "party": "Arab List – The Centre",
-          "votes": 4484
-        },
-        {
-          "party": "Likud – Popular Economic Movement",
-          "votes": 3044
-        },
-        {
-          "party": "Yemenite Association",
-          "votes": 2459
-        },
-        {
-          "party": "Original Religious List",
-          "votes": 2448
-        },
-        {
-          "party": "New Immigrants’ List",
-          "votes": 1188
-        }
       ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Three of the five agreements had no effect because a list in each pair missed the 1% threshold.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
@@ -4192,16 +3353,6 @@
           "General Zionists"
         ]
       ],
-      "missedThreshold": [
-        {
-          "party": "Sepharadim-Ashkenazim Unity",
-          "votes": 4038
-        },
-        {
-          "party": "For New Immigrants and Freed Soldiers",
-          "votes": 375
-        }
-      ],
       "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
@@ -4339,44 +3490,6 @@
           "Sephardim and Oriental Communities",
           "General Zionists"
         ]
-      ],
-      "missedThreshold": [
-        {
-          "party": "Workers Bloc",
-          "votes": 3214
-        },
-        {
-          "party": "Jabotinsky Movement – Brit HaTzohar",
-          "votes": 2892
-        },
-        {
-          "party": "Haredi List",
-          "votes": 2835
-        },
-        {
-          "party": "Popular Arab Bloc",
-          "votes": 2812
-        },
-        {
-          "party": "Working and Religious Women",
-          "votes": 2796
-        },
-        {
-          "party": "Yitzhak Gruenbaum List",
-          "votes": 2514
-        },
-        {
-          "party": "United List of Religious Workers",
-          "votes": 1280
-        },
-        {
-          "party": "For Jerusalem",
-          "votes": 842
-        },
-        {
-          "party": "Traditional Judaism List",
-          "votes": 239
-        }
       ],
       "note": "There was no threshold yet, but a list needed 1/121 of the valid votes (3,592) for a seat. Seats were divided by the Hagenbach-Bischoff method: votes per seat = all valid votes ÷ 121, then the same highest-bid rule the Bader-Ofer law later kept.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
