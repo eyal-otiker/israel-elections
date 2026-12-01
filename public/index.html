@@ -32,10 +32,11 @@
   <div class="card" id="electionOut" hidden>
     <h2 id="electionTitle"></h2>
     <div class="date" id="electionDate"></div>
-    <div class="stats">
+    <div class="stats four">
       <div class="stat"><b id="turnout"></b><span>Turnout</span></div>
       <div class="stat"><b id="validVotes"></b><span>Valid votes</span></div>
       <div class="stat"><b id="registeredVoters"></b><span>Registered voters</span></div>
+      <div class="stat"><b id="didNotVote"></b><span>Did not vote (about)</span></div>
     </div>
 
     <h3>Seats won (out of 120)</h3>
@@ -46,12 +47,7 @@
     <div id="thresholdRows"></div>
     <p class="note" id="thresholdNote"></p>
 
-    <!-- The calculation sections open and close on click; closed when the page loads. -->
-    <details class="fold">
-      <summary><h3>Calculations</h3></summary>
-      <div id="summaryRows"></div>
-    </details>
-
+    <!-- The calculation opens and closes on click; closed when the page loads. -->
     <details class="fold">
       <summary><h3>How the seats were calculated</h3></summary>
     <!-- Elections with vote counts: the full Bader-Ofer calculation -->
@@ -59,14 +55,14 @@
       <details class="lvl"><summary><b>1. Full mandates</b></summary><div id="level1Rows"></div></details>
       <details class="lvl">
         <summary><b>2. Surplus seats by surplus-vote agreements</b></summary>
-        <p>Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.</p>
+        <p id="level2Method"></p>
         <p id="agreements"></p>
         <div id="level2Rows"></div>
       </details>
       <details class="lvl"><summary><b>3. Separating the parties from the agreements</b></summary><div id="level3Rows"></div></details>
       <p class="note">
         <span id="countingNote"></span>
-        The page repeats the Bader-Ofer calculation from the vote counts; <span id="matchResult"></span>
+        The page repeats the <span id="methodName"></span> calculation from the vote counts; <span id="matchResult"></span>
         <span id="countingSource"></span>
       </p>
     </div>

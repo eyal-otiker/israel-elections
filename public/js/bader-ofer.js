@@ -1,49 +1,28 @@
-// The Bader-Ofer method: how Knesset seats are divided between the lists.
+// The Bader-Ofer method (1973 on), and the Hagenbach-Bischoff method of 1949,
+// which divides the seats the same way but with a different quota.
 import { TOTAL_SEATS, sum } from './format.js';
+import { makeLists, giveFullMandates, buildUnits, isFull } from './units.js';
 
 /** @typedef {import('./types.js').Counting} Counting */
-
-/**
- * @typedef {object} List
- * @property {string} name
- * @property {number} votes
- * @property {number} fullMandates   Seats won in level 1
- */
-
-/**
- * One list, or two lists with a surplus agreement, counted together in level 2.
- * @typedef {object} Unit
- * @property {List[]} members
- * @property {string} name    e.g. "Likud + Religious Zionism"
- * @property {number} votes
- * @property {number} seats
- */
-
-/** @typedef {{ seat: number, name: string, bid: number }} SurplusRound */
-/** @typedef {{ unit: Unit, perSeat: number, split: [number, number] }} PairSplit */
-
-/**
- * @typedef {object} BaderOferResult
- * @property {List[]} lists
- * @property {number} qualifyingVotes
- * @property {number} votesPerSeat
- * @property {Unit[]} units
- * @property {number} fullMandates                 Seats given in level 1
- * @property {SurplusRound[]} surplusRounds        Level 2, one entry per seat
- * @property {PairSplit[]} pairSplits              Level 3
- * @property {Record<string, number>} seatsByList  Final seats, by party name
- */
+/** @typedef {import('./types.js').Unit} Unit */
+/** @typedef {import('./types.js').SurplusRound} SurplusRound */
+/** @typedef {import('./types.js').PairSplit} PairSplit */
+/** @typedef {import('./types.js').SeatCalculation} SeatCalculation */
 
 /**
  * Repeats the official seat allocation from the vote counts.
  * Returns every intermediate step so the page can show it.
  * @param {Counting} counting
- * @returns {BaderOferResult}
+ * @returns {SeatCalculation}
  */
 export function baderOfer(counting) {
-  const lists = counting.lists.map(l => ({ name: l.party, votes: l.votes, fullMandates: 0 }));
+  const method = counting.method === 'hagenbach-bischoff' ? 'hagenbach-bischoff' : 'bader-ofer';
+  const lists = makeLists(counting);
   const qualifyingVotes = sum(lists, 'votes');
-  const votesPerSeat = qualifyingVotes / TOTAL_SEATS;
+  // 1949: all valid votes ÷ 121. Bader-Ofer: votes of the lists that passed the threshold ÷ 120.
+  const votesPerSeat = method === 'hagenbach-bischoff'
+    ? counting.validVotes / (TOTAL_SEATS + 1)
+    : qualifyingVotes / TOTAL_SEATS;
 
   giveFullMandates(lists, votesPerSeat);                          // Level 1
   const units = buildUnits(lists, counting.agreements || []);
@@ -51,40 +30,7 @@ export function baderOfer(counting) {
   const surplusRounds = giveSurplusSeats(units, fullMandates);     // Level 2
   const { seatsByList, pairSplits } = splitUnitSeats(units);       // Level 3
 
-  return { lists, qualifyingVotes, votesPerSeat, units, fullMandates, surplusRounds, pairSplits, seatsByList };
-}
-
-/**
- * Level 1: each list gets one seat for every full "votes per seat" it won.
- * @param {List[]} lists
- * @param {number} votesPerSeat
- */
-function giveFullMandates(lists, votesPerSeat) {
-  lists.forEach(list => { list.fullMandates = Math.floor(list.votes / votesPerSeat); });
-}
-
-/**
- * A surplus agreement pair (both lists passed the threshold) counts as one unit.
- * Every other list is a unit of its own. Pairs come first.
- * @param {List[]} lists
- * @param {[string, string][]} agreements
- * @returns {Unit[]}
- */
-function buildUnits(lists, agreements) {
-  const byName = Object.fromEntries(lists.map(list => [list.name, list]));
-  /** @type {List[][]} */
-  const pairs = agreements
-    .filter(([a, b]) => byName[a] && byName[b])
-    .map(([a, b]) => [byName[a], byName[b]]);
-  const paired = new Set(pairs.flat());
-  const singles = lists.filter(list => !paired.has(list)).map(list => [list]);
-
-  return [...pairs, ...singles].map(members => ({
-    members,
-    name: members.map(m => m.name).join(' + '),
-    votes: sum(members, 'votes'),
-    seats: sum(members, 'fullMandates'),
-  }));
+  return { method, lists, qualifyingVotes, votesPerSeat, units, fullMandates, surplusRounds, pairSplits, seatsByList };
 }
 
 /**
@@ -106,12 +52,13 @@ function giveSurplusSeats(units, fullMandates) {
 
 /**
  * The unit that gets the next seat. On a tie, the first unit wins.
+ * A unit with no candidates left is skipped.
  * @param {Unit[]} units
  * @returns {{ unit: Unit, bid: number }}
  */
 function highestBid(units) {
   let best = { unit: units[0], bid: -Infinity };
-  units.forEach(unit => {
+  units.filter(unit => !isFull(unit)).forEach(unit => {
     const bid = unit.votes / (unit.seats + 1);
     if (bid > best.bid) best = { unit, bid };
   });

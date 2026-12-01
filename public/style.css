@@ -67,6 +67,7 @@ button:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Stat tiles ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.stats.four { grid-template-columns: repeat(4, 1fr); }
 .stat { background: var(--bg); border-radius: 10px; padding: 10px; }
 .stat b { display: block; font-size: 1.15rem; }
 .stat span { color: var(--muted); font-size: .8rem; }
@@ -134,6 +135,6 @@ button:disabled { opacity: .35; cursor: default; }
 }
 
 @media (max-width: 480px) {
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats, .stats.four { grid-template-columns: 1fr 1fr; }
   .row { grid-template-columns: 100px 1fr 46px; }
 }

@@ -2,9 +2,13 @@
 import { TOTAL_SEATS, whole, twoDecimals, parseCount, sum, ordinal, thresholdPercent } from './format.js';
 import { $, $select, $button, setText, labelRow, seatBar } from './dom.js';
 import { baderOfer } from './bader-ofer.js';
+import { largestRemainder } from './largest-remainder.js';
 import { state } from './state.js';
 
 /** @typedef {import('./types.js').Election} Election */
+/** @typedef {import('./types.js').SeatMethod} SeatMethod */
+/** @typedef {import('./types.js').SeatCalculation} SeatCalculation */
+/** @typedef {import('./types.js').PairSplit} PairSplit */
 
 /**
  * Shows one election.
@@ -22,6 +26,7 @@ export function showElection(index) {
   setText('turnout', e.turnout);
   setText('validVotes', e.validVotes);
   setText('registeredVoters', e.registeredVoters);
+  setText('didNotVote', didNotVote(e));
 
   const maxSeats = e.seats[0].seats;
   $('seatBars').replaceChildren(...e.seats.map(s =>
@@ -30,7 +35,6 @@ export function showElection(index) {
   setText('partialSeats', sum(e.seats, 'seats'));
 
   showThreshold(e);
-  showSummary(e);
   showSeatCalculation(e);
 }
 
@@ -42,8 +46,11 @@ function showThreshold(e) {
   const c = e.counting;
   const threshold = thresholdPercent(e.knesset);
   const validVotes = c ? c.validVotes : parseCount(e.validVotes);
-  const rows = [labelRow('Electoral threshold',
-    threshold + '%' + (validVotes ? ` = ${whole(validVotes * threshold / 100)} votes` : ''))];
+  const rows = [e.knesset === 1
+    // 1949: no threshold yet, but a seat needed 1/121 of the valid votes.
+    ? labelRow('No threshold; a seat needed 1/121 of the valid votes', `${whole(validVotes / (TOTAL_SEATS + 1))} votes`)
+    : labelRow('Electoral threshold',
+      threshold + '%' + (validVotes ? ` = ${whole(validVotes * threshold / 100)} votes` : ''))];
   /** @type {string} */
   let noteText;
 
@@ -65,21 +72,55 @@ function showThreshold(e) {
   setText('thresholdNote', noteText);
 }
 
-// "Calculations": quick facts worked out from the totals.
-// (The threshold, valid votes and seat totals are shown elsewhere on the page, so not here.)
-/** @param {Election} e */
-function showSummary(e) {
-  const validVotes = parseCount(e.validVotes);
-  const registered = e.registeredVoters === '—' ? 0 : parseCount(e.registeredVoters);
-  const turnout = parseFloat(e.turnout);
-  /** @type {HTMLElement[]} */
-  const rows = [];
+/**
+ * Eligible voters who did not vote: registered voters × (100% − turnout).
+ * Approximate, because the turnout is rounded.
+ * @param {Election} e
+ */
+function didNotVote(e) {
+  if (e.registeredVoters === '—') return '—';
+  return whole(parseCount(e.registeredVoters) * (1 - parseFloat(e.turnout) / 100));
+}
 
-  // With full vote counts, the exact votes per seat is in "How the seats were calculated".
-  if (validVotes && !e.counting) rows.push(labelRow('Votes per seat', `about ${whole(validVotes / TOTAL_SEATS)} (valid votes ÷ 120)`));
-  if (registered) rows.push(labelRow('Eligible voters who did not vote', 'about ' + whole(registered * (1 - turnout / 100))));
+/**
+ * The wording of the calculation for each method.
+ * @type {Record<SeatMethod, { name: string, votesPerSeat: string, level2: string, bid: string, pairSplit: (p: PairSplit) => string }>}
+ */
+const METHOD_TEXT = {
+  'bader-ofer': {
+    name: 'Bader-Ofer',
+    votesPerSeat: 'Votes per seat (qualifying ÷ 120)',
+    level2: 'Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.',
+    bid: 'bid',
+    pairSplit: votesSplit,
+  },
+  'hagenbach-bischoff': {
+    name: 'Hagenbach-Bischoff',
+    votesPerSeat: 'Votes per seat (all valid votes ÷ 121)',
+    level2: 'Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.',
+    bid: 'bid',
+    pairSplit: votesSplit,
+  },
+  'largest-remainder': {
+    name: 'largest-remainder',
+    votesPerSeat: 'Votes per seat (qualifying ÷ 120)',
+    level2: 'Each list’s leftover is its votes not used for full mandates; an agreement pair adds its two leftovers together. ' +
+      'The largest leftovers win the remaining seats.',
+    bid: 'leftover',
+    pairSplit: ({ unit, split }) => {
+      const [a, b] = unit.members;
+      return `leftovers ${whole(a.leftover)} + ${whole(b.leftover)}; ${unit.seats} seats → ${a.name} ${split[0]}, ${b.name} ${split[1]}`;
+    },
+  },
+};
 
-  $('summaryRows').replaceChildren(...rows);
+/**
+ * Bader-Ofer level 3 row: the pair's votes per seat, and each list's share.
+ * @param {PairSplit} p
+ */
+function votesSplit({ unit, perSeat, split }) {
+  return `${unit.seats} seats; ${whole(unit.votes)} ÷ ${unit.seats} = ${whole(perSeat)} per seat → ` +
+    `${unit.members[0].name} ${split[0]}, ${unit.members[1].name} ${split[1]}`;
 }
 
 // "How the seats were calculated": the full calculation if there are vote counts,
@@ -94,26 +135,28 @@ function showSeatCalculation(e) {
     return;
   }
 
-  const r = baderOfer(c);
+  const r = c.method === 'largest-remainder' ? largestRemainder(c) : baderOfer(c);
+  const text = METHOD_TEXT[r.method];
   const matches = e.seats.every(s => r.seatsByList[s.party] === s.seats);
 
   $('level1Rows').replaceChildren(
     labelRow('Qualifying votes (valid votes minus lists under the threshold)', whole(r.qualifyingVotes)),
-    labelRow('Votes per seat (qualifying ÷ 120)', whole(r.votesPerSeat)),
+    labelRow(text.votesPerSeat, whole(r.votesPerSeat)),
     ...r.lists.map(l => labelRow(l.name,
-      `${whole(l.votes)} ÷ ${whole(r.votesPerSeat)} = ${twoDecimals(l.votes / r.votesPerSeat)} → ${l.fullMandates}`)),
+      `${whole(l.votes)} ÷ ${whole(r.votesPerSeat)} = ${twoDecimals(l.votes / r.votesPerSeat)} → ${l.fullMandates}` +
+      (l.votes / r.votesPerSeat >= l.maxSeats + 1 ? ` (it had only ${l.maxSeats} candidate${l.maxSeats === 1 ? '' : 's'})` : ''))),
     labelRow('Seats from full mandates', `${r.fullMandates} (${TOTAL_SEATS - r.fullMandates} left)`));
 
   const pairs = r.units.filter(u => u.members.length === 2).map(u => u.name).join('; ');
+  setText('level2Method', text.level2);
   $('agreements').hidden = !pairs;
   setText('agreements', 'Effective agreements: ' + pairs);
   $('level2Rows').replaceChildren(...r.surplusRounds.map(s =>
-    labelRow('Seat ' + s.seat, `${s.name} · bid ${whole(s.bid)} votes`)));
+    labelRow('Seat ' + s.seat, `${s.name} · ${text.bid} ${whole(s.bid)} votes`)));
 
-  $('level3Rows').replaceChildren(...r.pairSplits.map(({ unit, perSeat, split }) => labelRow(unit.name,
-    `${unit.seats} seats; ${whole(unit.votes)} ÷ ${unit.seats} = ${whole(perSeat)} per seat → ` +
-    `${unit.members[0].name} ${split[0]}, ${unit.members[1].name} ${split[1]}`)));
+  $('level3Rows').replaceChildren(...r.pairSplits.map(p => labelRow(p.unit.name, text.pairSplit(p))));
 
+  setText('methodName', text.name);
   setText('countingNote', c.note || '');
   setText('matchResult', matches ? 'it matches the official seats.' : 'it does NOT match the official seats — check the data.');
   setText('countingSource', c.source ||
