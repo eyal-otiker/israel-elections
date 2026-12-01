@@ -12,7 +12,7 @@ import { showPartyView, updateTooltip, hideTooltip } from './party-view.js';
 /** @typedef {import('./types.js').Election} Election */
 /** @typedef {import('./types.js').PartyGroup} PartyGroup */
 /** @typedef {import('./types.js').PartyLine} PartyLine */
-/** @typedef {{ elections: Election[], groups: PartyGroup[], source: string }} LoadedData */
+/** @typedef {{ elections: Election[], groups: PartyGroup[] }} LoadedData */
 
 /**
  * The offline copy that data.js puts on `window`.
@@ -50,13 +50,13 @@ async function loadData() {
   try {
     const [elections, groups] = /** @type {[Election[], PartyGroup[]]} */ (
       await Promise.all([getJson('/api/elections'), getJson('/api/party-groups')]));
-    return { elections, groups, source: 'MongoDB' };
+    return { elections, groups };
   } catch (err) {
     // Server not reachable: use the offline copy, if there is one.
     await loadScript('data.js').catch(() => {});
     const offline = /** @type {WindowWithData} */ (window);
     if (!offline.ELECTIONS) throw err;
-    return { elections: offline.ELECTIONS, groups: offline.PARTY_GROUPS || [], source: 'offline copy in data.js, not MongoDB' };
+    return { elections: offline.ELECTIONS, groups: offline.PARTY_GROUPS || [] };
   }
 }
 
@@ -69,7 +69,7 @@ async function loadData() {
  */
 function buildPartyLines(groups) {
   /** @type {string[]} */
-  const allParties = state.elections.flatMap(e => e.seats.map(s => s.party));
+  const allParties = state.elections.flatMap(e => e.mandates.map(s => s.party));
   /** @type {string[]} each party once */
   const names = [...new Set(allParties)];
   names.sort((a, b) => a.localeCompare(b));
@@ -143,7 +143,7 @@ function connectEvents() {
 }
 
 /** @param {LoadedData} data */
-function start({ elections, groups, source }) {
+function start({ elections, groups }) {
   state.elections = elections.slice().sort((a, b) => b.knesset - a.knesset);
   state.partyLines = buildPartyLines(groups);
   fillPickers(groups.length);
@@ -151,7 +151,6 @@ function start({ elections, groups, source }) {
   showPartyView();
   showElection(0);
   $('electionOut').hidden = false;
-  setText('dataSource', ` (Data source: ${source}.)`);
 }
 
 loadData().then(start).catch((/** @type {Error} */ err) => {

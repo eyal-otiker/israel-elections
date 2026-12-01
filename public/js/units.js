@@ -1,4 +1,4 @@
-// Shared steps of every seat calculation: the lists, and the units they are counted in.
+// Shared steps of every mandate calculation: the lists, and the units they are counted in.
 import { sum } from './format.js';
 
 /** @typedef {import('./types.js').Counting} Counting */
@@ -6,7 +6,7 @@ import { sum } from './format.js';
 /** @typedef {import('./types.js').Unit} Unit */
 
 /**
- * The lists that passed the threshold, before any seats are given.
+ * The lists that passed the threshold, before any mandates are given.
  * @param {Counting} counting
  * @returns {List[]}
  */
@@ -15,21 +15,21 @@ export function makeLists(counting) {
     name: l.party,
     votes: l.votes,
     fullMandates: 0,
-    maxSeats: l.candidates ?? Infinity,
+    maxMandates: l.candidates ?? Infinity,
     leftover: 0,
   }));
 }
 
 /**
- * Level 1: each list gets one seat for every full "votes per seat" it won,
- * but never more seats than it has candidates.
+ * Level 1: each list gets one mandate for every full "votes per mandate" it won,
+ * but never more mandates than it has candidates.
  * @param {List[]} lists
- * @param {number} votesPerSeat
+ * @param {number} votesPerMandate
  */
-export function giveFullMandates(lists, votesPerSeat) {
+export function giveFullMandates(lists, votesPerMandate) {
   lists.forEach(list => {
-    list.fullMandates = Math.min(Math.floor(list.votes / votesPerSeat), list.maxSeats);
-    list.leftover = list.votes - list.fullMandates * votesPerSeat;
+    list.fullMandates = Math.min(Math.floor(list.votes / votesPerMandate), list.maxMandates);
+    list.leftover = list.votes - list.fullMandates * votesPerMandate;
   });
 }
 
@@ -53,12 +53,12 @@ export function buildUnits(lists, agreements) {
     members,
     name: members.map(m => m.name).join(' + '),
     votes: sum(members, 'votes'),
-    seats: sum(members, 'fullMandates'),
+    mandates: sum(members, 'fullMandates'),
   }));
 }
 
 /**
- * True when every list in the unit already has a seat for each of its candidates.
+ * True when every list in the unit already has a mandate for each of its candidates.
  * @param {Unit} unit
  */
-export const isFull = unit => unit.seats >= sum(unit.members, 'maxSeats');
+export const isFull = unit => unit.mandates >= sum(unit.members, 'maxMandates');

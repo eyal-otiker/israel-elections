@@ -10,31 +10,31 @@
  * @property {string} turnout           e.g. "70.6%"
  * @property {string} validVotes        e.g. "4,763,964"
  * @property {string} registeredVoters  e.g. "6,788,804", or "—" when unknown
- * @property {boolean} partial          true when not all seats are listed
- * @property {Seat[]} seats             Largest party first
- * @property {Counting} [counting]      Full vote counts, for the seat calculation
+ * @property {boolean} partial          true when not all mandates are listed
+ * @property {Mandate[]} mandates             Largest party first
+ * @property {Counting} [counting]      Full vote counts, for the mandate calculation
  */
 
-/** @typedef {{ party: string, seats: number }} Seat */
+/** @typedef {{ party: string, mandates: number }} Mandate */
 /**
  * @typedef {object} ListVotes
  * @property {string} party
  * @property {number} votes
- * @property {number} [candidates]   Only when the list had fewer candidates than the seats it won
+ * @property {number} [candidates]   Only when the list had fewer candidates than the mandates it won
  */
 
 /**
- * How the seats were divided:
- *  - "bader-ofer" (1973 on): quota = qualifying votes ÷ 120; remaining seats by highest votes ÷ (seats + 1)
+ * How the mandates were divided:
+ *  - "bader-ofer" (1973 on): quota = qualifying votes ÷ 120; remaining mandates by highest votes ÷ (mandates + 1)
  *  - "hagenbach-bischoff" (1949): the same, but quota = all valid votes ÷ 121
- *  - "largest-remainder" (1951–1969): remaining seats by the largest leftover votes
- * @typedef {'bader-ofer' | 'hagenbach-bischoff' | 'largest-remainder'} SeatMethod
+ *  - "largest-remainder" (1951–1969): remaining mandates by the largest leftover votes
+ * @typedef {'bader-ofer' | 'hagenbach-bischoff' | 'largest-remainder'} MandateMethod
  */
 
 /**
  * Vote counts for one election.
  * @typedef {object} Counting
- * @property {SeatMethod} [method]            Default "bader-ofer"
+ * @property {MandateMethod} [method]            Default "bader-ofer"
  * @property {number} validVotes
  * @property {ListVotes[]} lists              Lists that passed the threshold
  * @property {[string, string][]} [agreements] Surplus agreement pairs, by party name
@@ -42,15 +42,15 @@
  * @property {string} [source]
  */
 
-// ---------- The seat calculation (bader-ofer.js, largest-remainder.js) ----------
+// ---------- The mandate calculation (bader-ofer.js, largest-remainder.js) ----------
 
 /**
  * One list that passed the threshold.
  * @typedef {object} List
  * @property {string} name
  * @property {number} votes
- * @property {number} fullMandates   Seats won in level 1
- * @property {number} maxSeats       Its number of candidates (Infinity when not limited)
+ * @property {number} fullMandates   Mandates won in level 1
+ * @property {number} maxMandates       Its number of candidates (Infinity when not limited)
  * @property {number} leftover       Votes not used for full mandates (largest remainder only)
  */
 
@@ -60,36 +60,36 @@
  * @property {List[]} members
  * @property {string} name    e.g. "Likud + Religious Zionism"
  * @property {number} votes
- * @property {number} seats
+ * @property {number} mandates
  */
 
 /**
- * One seat given in level 2.
+ * One mandate given in level 2.
  * @typedef {object} SurplusRound
- * @property {number} seat
+ * @property {number} mandate
  * @property {string} name   The unit that got it
- * @property {number} bid    Bader-Ofer: votes ÷ (seats + 1); largest remainder: leftover votes
+ * @property {number} bid    Bader-Ofer: votes ÷ (mandates + 1); largest remainder: leftover votes
  */
 
 /**
- * How a pair's seats were split between its two lists (level 3).
+ * How a pair's mandates were split between its two lists (level 3).
  * @typedef {object} PairSplit
  * @property {Unit} unit
- * @property {[number, number]} split   Seats of the first and second list
- * @property {number} perSeat           Bader-Ofer only: the pair's votes ÷ its seats
+ * @property {[number, number]} split   Mandates of the first and second list
+ * @property {number} perMandate           Bader-Ofer only: the pair's votes ÷ its mandates
  */
 
 /**
- * @typedef {object} SeatCalculation
- * @property {SeatMethod} method
+ * @typedef {object} MandateCalculation
+ * @property {MandateMethod} method
  * @property {List[]} lists
  * @property {number} qualifyingVotes
- * @property {number} votesPerSeat
+ * @property {number} votesPerMandate
  * @property {Unit[]} units
- * @property {number} fullMandates                 Seats given in level 1
- * @property {SurplusRound[]} surplusRounds        Level 2, one entry per seat
+ * @property {number} fullMandates                 Mandates given in level 1
+ * @property {SurplusRound[]} surplusRounds        Level 2, one entry per mandate
  * @property {PairSplit[]} pairSplits              Level 3
- * @property {Record<string, number>} seatsByList  Final seats, by party name
+ * @property {Record<string, number>} mandatesByList  Final mandates, by party name
  */
 
 /**

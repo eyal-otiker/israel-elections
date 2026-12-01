@@ -1,6 +1,6 @@
 // Numbers, dates and election rules. No page access here.
 
-export const TOTAL_SEATS = 120;
+export const TOTAL_MANDATES = 120;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 
@@ -9,8 +9,8 @@ export const whole = x => Math.round(x).toLocaleString('en-US');                
 /** @param {number} x */
 export const twoDecimals = x =>
   x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-/** @param {number} seats */
-export const seatPercent = seats => (seats / TOTAL_SEATS * 100).toFixed(1);      // 27 → "22.5"
+/** @param {number} mandates */
+export const mandatePercent = mandates => (mandates / TOTAL_MANDATES * 100).toFixed(1);      // 27 → "22.5"
 /** @param {string} s */
 export const parseCount = s => +String(s).replace(/[^\d]/g, '');                 // "5,691,426" → 5691426
 

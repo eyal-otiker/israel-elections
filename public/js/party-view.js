@@ -1,18 +1,18 @@
-// The "By party" view: one party's seats over time, as bars or as a graph.
-import { seatPercent, shortDate, dateAsYear, highest } from './format.js';
-import { $, $select, setText, seatBar, legendItem, svgElement } from './dom.js';
+// The "By party" view: one party's mandates over time, as bars or as a graph.
+import { mandatePercent, shortDate, dateAsYear, highest } from './format.js';
+import { $, $select, setText, mandateBar, legendItem, svgElement } from './dom.js';
 import { state } from './state.js';
 
 /** @typedef {import('./types.js').Election} Election */
 /** @typedef {import('./types.js').PartyLine} PartyLine */
 
 /**
- * One election where a list of the party line won seats.
+ * One election where a list of the party line won mandates.
  * @typedef {object} PartyResult
  * @property {number} index         Position in state.elections
  * @property {Election} election
  * @property {string} list          The list's exact name in that election
- * @property {number} seats
+ * @property {number} mandates
  */
 
 // Chart size and margins, in SVG units (matches the viewBox in index.html).
@@ -25,7 +25,7 @@ export function showPartyView() {
 }
 
 /**
- * Every election where one of the party line's lists won seats, newest first.
+ * Every election where one of the party line's lists won mandates, newest first.
  * @param {PartyLine} partyLine
  * @returns {PartyResult[]}
  */
@@ -33,23 +33,23 @@ function partyResults(partyLine) {
   /** @type {PartyResult[]} */
   const results = [];
   state.elections.forEach((e, index) => {
-    e.seats.forEach(s => {
-      if (partyLine.members.includes(s.party)) results.push({ index, election: e, list: s.party, seats: s.seats });
+    e.mandates.forEach(s => {
+      if (partyLine.members.includes(s.party)) results.push({ index, election: e, list: s.party, mandates: s.mandates });
     });
   });
   return results;
 }
 
 /**
- * @param {number} count          How many elections the party won seats in
+ * @param {number} count          How many elections the party won mandates in
  * @param {PartyResult} peak
  * @param {PartyResult} latest
  */
 function showStats(count, peak, latest) {
   setText('partyCount', count);
-  setText('partyPeak', peak.seats);
+  setText('partyPeak', peak.mandates);
   setText('partyPeakDate', shortDate(peak.election.date));
-  setText('partyLatest', latest.seats);
+  setText('partyLatest', latest.mandates);
   setText('partyLatestDate', shortDate(latest.election.date));
 }
 
@@ -57,18 +57,18 @@ function showStats(count, peak, latest) {
 function showPartyBars() {
   const line = state.partyLines[+$select('partySelect').value];
   const results = partyResults(line);
-  const maxSeats = highest(results, 'seats').seats;
+  const maxMandates = highest(results, 'mandates').mandates;
 
   setText('partyTitle', line.name);
-  showStats(results.length, highest(results, 'seats'), results[0]);
-  $('partyBars').replaceChildren(...results.map(r => seatBar({
+  showStats(results.length, highest(results, 'mandates'), results[0]);
+  $('partyBars').replaceChildren(...results.map(r => mandateBar({
     label: shortDate(r.election.date),
     list: r.list !== line.name ? r.list : null,
-    seats: r.seats, maxSeats, electionIndex: r.index,
+    mandates: r.mandates, maxMandates, electionIndex: r.index,
   })));
 }
 
-// Graph: seats over time, optionally compared with a second party.
+// Graph: mandates over time, optionally compared with a second party.
 function showPartyGraph() {
   const compareIndex = +$select('compareSelect').value;
   const lines = [state.partyLines[+$select('partySelect').value]];
@@ -76,18 +76,18 @@ function showPartyGraph() {
   const series = lines.map(line => partyResults(line).reverse()); // oldest first
 
   const { width: W, height: H, left, right, top, bottom, fromYear, toYear } = CHART;
-  const maxSeats = Math.max(...series.flat().map(r => r.seats));
-  const yMax = Math.max(20, Math.ceil(maxSeats / 20) * 20);
+  const maxMandates = Math.max(...series.flat().map(r => r.mandates));
+  const yMax = Math.max(20, Math.ceil(maxMandates / 20) * 20);
   /** @param {string} date */
   const x = date => left + (dateAsYear(date) - fromYear) / (toYear - fromYear) * (W - left - right);
   /** @param {number} year */
   const xYear = year => left + (year - fromYear) / (toYear - fromYear) * (W - left - right);
-  /** @param {number} seats */
-  const y = seats => top + (1 - seats / yMax) * (H - top - bottom);
+  /** @param {number} mandates */
+  const y = mandates => top + (1 - mandates / yMax) * (H - top - bottom);
   /** @type {Element[]} */
   const nodes = [];
 
-  // Grid lines with seat labels, and year labels along the bottom.
+  // Grid lines with mandate labels, and year labels along the bottom.
   for (let k = 0; k <= 4; k++) {
     const v = yMax / 4 * k;
     nodes.push(svgElement('line', { class: 'grid', x1: left, x2: W - right, y1: y(v), y2: y(v) }));
@@ -103,26 +103,26 @@ function showPartyGraph() {
       const a = results[i - 1], b = results[i];
       const gap = b.index - a.index !== -1;   // "gap" makes the line dashed (style.css)
       nodes.push(svgElement('line', {
-        class: `series${n}${gap ? ' gap' : ''}`, x1: x(a.election.date), y1: y(a.seats), x2: x(b.election.date), y2: y(b.seats),
+        class: `series${n}${gap ? ' gap' : ''}`, x1: x(a.election.date), y1: y(a.mandates), x2: x(b.election.date), y2: y(b.mandates),
       }));
     }
-    // A dot per election, a bigger invisible circle that is easy to tap, and the seat count above it.
+    // A dot per election, a bigger invisible circle that is easy to tap, and the mandate count above it.
     results.forEach(r => {
-      const cx = x(r.election.date), cy = y(r.seats);
+      const cx = x(r.election.date), cy = y(r.mandates);
       nodes.push(svgElement('circle', { class: 'dot' + n, cx, cy, r: 4.5 }));
       nodes.push(svgElement('circle', {
         class: 'hit', cx, cy, r: 13,
-        'data-n': lines[n].name, 'data-l': r.list, 'data-d': r.election.date, 'data-s': r.seats,
+        'data-n': lines[n].name, 'data-l': r.list, 'data-d': r.election.date, 'data-s': r.mandates,
       }));
       if (results.length <= 12) {
-        nodes.push(svgElement('text', { class: 'value', x: cx, y: cy - 9 }, r.seats));
+        nodes.push(svgElement('text', { class: 'value', x: cx, y: cy - 9 }, r.mandates));
       }
     });
   });
 
   const main = series[0];
   setText('partyTitle', lines.map(l => l.name).join(' vs '));
-  showStats(main.length, highest(main, 'seats'), main[main.length - 1]);
+  showStats(main.length, highest(main, 'mandates'), main[main.length - 1]);
   $('chartPlot').replaceChildren(...nodes);
   $('legend').replaceChildren(...lines.map((l, n) => legendItem(l.name, n)));
   hideTooltip();
@@ -148,14 +148,14 @@ export function updateTooltip(pointed) {
   ring.setAttribute('cy', target.getAttribute('cy') ?? '');
   ring.classList.add('on');
 
-  // The dot's data, set in showPartyGraph: party line, list name, date and seats.
-  const { n: party = '', l: list = '', d: date = '', s: seatText = '0' } = target.dataset;
-  const seats = +seatText;
+  // The dot's data, set in showPartyGraph: party line, list name, date and mandates.
+  const { n: party = '', l: list = '', d: date = '', s: mandateText = '0' } = target.dataset;
+  const mandates = +mandateText;
   setText('tipParty', party);
   $('tipListLine').hidden = list === party;
   setText('tipList', list);
   setText('tipDate', date);
-  setText('tipSeats', seats);
-  setText('tipPercent', seatPercent(seats));
+  setText('tipMandates', mandates);
+  setText('tipPercent', mandatePercent(mandates));
   tip.hidden = false;
 }

@@ -7,50 +7,50 @@
     "validVotes": "5,691,426",
     "registeredVoters": "7,331,981",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 27
+        "mandates": 27
       },
       {
         "party": "Yashar",
-        "seats": 21
+        "mandates": 21
       },
       {
         "party": "B’Yachad",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Joint List",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "The Democrats",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Ra’am",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Otzma Yehudit",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Religious Zionist Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Shas",
-        "seats": 6
+        "mandates": 6
       }
     ],
     "counting": {
@@ -123,7 +123,7 @@
           "Ra’am"
         ]
       ],
-      "note": "A JFeed article on the committee’s calculation says three seats were left after full mandates; recalculating from the vote counts gives five (seats 116–120), and the result matches the official seats. Otzma Yehudit had no agreement.",
+      "note": "A JFeed article on the committee’s calculation says three mandates were left after full mandates; recalculating from the vote counts gives five (mandates 116–120), and the result matches the official mandates. Otzma Yehudit had no agreement.",
       "source": "Votes: Israel Democracy Institute (Central Elections Committee figures). Agreements: Jerusalem Post, Times of Israel and Political.org."
     }
   },
@@ -135,46 +135,46 @@
     "validVotes": "4,763,964",
     "registeredVoters": "6,788,804",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 32
+        "mandates": 32
       },
       {
         "party": "Yesh Atid",
-        "seats": 24
+        "mandates": 24
       },
       {
         "party": "Religious Zionism",
-        "seats": 14
+        "mandates": 14
       },
       {
         "party": "National Unity",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Shas",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Ra’am",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Hadash–Ta’al",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Labor",
-        "seats": 4
+        "mandates": 4
       }
     ],
     "counting": {
@@ -255,58 +255,58 @@
     "validVotes": "4,410,052",
     "registeredVoters": "6,578,084",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 30
+        "mandates": 30
       },
       {
         "party": "Yesh Atid",
-        "seats": 17
+        "mandates": 17
       },
       {
         "party": "Shas",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Blue and White",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Yamina",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Labor",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Joint List",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Religious Zionism",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "New Hope",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Meretz",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Ra’am",
-        "seats": 4
+        "mandates": 4
       }
     ],
     "counting": {
@@ -388,7 +388,7 @@
         ]
       ],
       "note": "Agreements with lists that missed the 3.25% threshold, such as The New Economic Party, were void.",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 24th Knesset."
+      "source": "Votes and agreements: Central Elections Committee, official mandate-calculation appendix for the 24th Knesset."
     }
   },
   {
@@ -399,38 +399,38 @@
     "validVotes": "4,590,062",
     "registeredVoters": "6,453,255",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 36
+        "mandates": 36
       },
       {
         "party": "Blue and White",
-        "seats": 33
+        "mandates": 33
       },
       {
         "party": "Joint List",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "Shas",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Labor–Gesher–Meretz",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Yamina",
-        "seats": 6
+        "mandates": 6
       }
     ],
     "counting": {
@@ -494,42 +494,42 @@
     "validVotes": "4,436,806",
     "registeredVoters": "6,394,030",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Blue and White",
-        "seats": 33
+        "mandates": 33
       },
       {
         "party": "Likud",
-        "seats": 32
+        "mandates": 32
       },
       {
         "party": "Joint List",
-        "seats": 13
+        "mandates": 13
       },
       {
         "party": "Shas",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Yamina",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Labor–Gesher",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Democratic Union",
-        "seats": 5
+        "mandates": 5
       }
     ],
     "counting": {
@@ -591,7 +591,7 @@
         ]
       ],
       "note": "Otzma Yehudit’s agreement with Noam was void because both lists missed the threshold.",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 22nd Knesset."
+      "source": "Votes and agreements: Central Elections Committee, official mandate-calculation appendix for the 22nd Knesset."
     }
   },
   {
@@ -602,50 +602,50 @@
     "validVotes": "4,309,270",
     "registeredVoters": "6,339,729",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 35
+        "mandates": 35
       },
       {
         "party": "Blue and White",
-        "seats": 35
+        "mandates": 35
       },
       {
         "party": "Shas",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "United Torah Judaism",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Hadash–Ta’al",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Labor",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Union of Right-Wing Parties",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Meretz",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Kulanu",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Ra’am–Balad",
-        "seats": 4
+        "mandates": 4
       }
     ],
     "counting": {
@@ -715,7 +715,7 @@
         ]
       ],
       "note": "The Yisrael Beytenu–New Right and Pirates–Nanach agreements were void because New Right (138,598 votes) and the others missed the 3.25% threshold.",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 21st Knesset."
+      "source": "Votes and agreements: Central Elections Committee, official mandate-calculation appendix for the 21st Knesset."
     }
   },
   {
@@ -726,46 +726,46 @@
     "validVotes": "4,210,884",
     "registeredVoters": "5,881,696",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 30
+        "mandates": 30
       },
       {
         "party": "Zionist Union",
-        "seats": 24
+        "mandates": 24
       },
       {
         "party": "Joint List",
-        "seats": 13
+        "mandates": 13
       },
       {
         "party": "Yesh Atid",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "Kulanu",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "Jewish Home",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Shas",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "United Torah Judaism",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Meretz",
-        "seats": 5
+        "mandates": 5
       }
     ],
     "counting": {
@@ -831,7 +831,7 @@
         ]
       ],
       "note": "",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 20th Knesset."
+      "source": "Votes and agreements: Central Elections Committee, official mandate-calculation appendix for the 20th Knesset."
     }
   },
   {
@@ -842,54 +842,54 @@
     "validVotes": "3,792,742",
     "registeredVoters": "5,656,705",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud–Yisrael Beiteinu",
-        "seats": 31
+        "mandates": 31
       },
       {
         "party": "Yesh Atid",
-        "seats": 19
+        "mandates": 19
       },
       {
         "party": "Labor",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "Jewish Home",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Shas",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "United Torah Judaism",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Hatnua",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Meretz",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Hadash",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Ra’am–Ta’al",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Balad",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Kadima",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -967,7 +967,7 @@
         ]
       ],
       "note": "The Am Shalem–Kadima and Tzedek Hevrati–Dor Bonei HaAretz agreements were void because one list in each pair missed the 2% threshold.",
-      "source": "Votes and agreements: Central Elections Committee, official seat-calculation appendix for the 19th Knesset."
+      "source": "Votes and agreements: Central Elections Committee, official mandate-calculation appendix for the 19th Knesset."
     }
   },
   {
@@ -978,54 +978,54 @@
     "validVotes": "3,373,490",
     "registeredVoters": "5,278,985",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Kadima",
-        "seats": 28
+        "mandates": 28
       },
       {
         "party": "Likud",
-        "seats": 27
+        "mandates": 27
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "Labor",
-        "seats": 13
+        "mandates": 13
       },
       {
         "party": "Shas",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "United Torah Judaism",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Ra’am–Ta’al",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "National Union",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Meretz",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Jewish Home",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Balad",
-        "seats": 3
+        "mandates": 3
       }
     ],
     "counting": {
@@ -1125,54 +1125,54 @@
     "validVotes": "3,137,064",
     "registeredVoters": "5,014,622",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Kadima",
-        "seats": 29
+        "mandates": 29
       },
       {
         "party": "Labor",
-        "seats": 19
+        "mandates": 19
       },
       {
         "party": "Shas",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Likud",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "National Union–NRP",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Gil (Pensioners)",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "United Torah Judaism",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Meretz",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Ra’am–Ta’al",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Balad",
-        "seats": 3
+        "mandates": 3
       }
     ],
     "counting": {
@@ -1256,58 +1256,58 @@
     "validVotes": "3,148,364",
     "registeredVoters": "4,720,075",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 38
+        "mandates": 38
       },
       {
         "party": "Labor–Meimad",
-        "seats": 19
+        "mandates": 19
       },
       {
         "party": "Shinui",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "Shas",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "National Union",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Meretz",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "National Religious Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "United Torah Judaism",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Hadash",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Am Echad",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Balad",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Yisrael BaAliyah",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "United Arab List",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -1403,66 +1403,66 @@
     "validVotes": "3,309,416",
     "registeredVoters": "4,285,428",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "One Israel",
-        "seats": 26
+        "mandates": 26
       },
       {
         "party": "Likud",
-        "seats": 19
+        "mandates": 19
       },
       {
         "party": "Shas",
-        "seats": 17
+        "mandates": 17
       },
       {
         "party": "Meretz",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "Yisrael BaAliyah",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Shinui",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Center Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "National Religious Party",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "United Torah Judaism",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "United Arab List",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "National Union",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Yisrael Beytenu",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Balad",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Am Echad",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -1578,50 +1578,50 @@
     "validVotes": "3,052,130",
     "registeredVoters": "3,933,250",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Labor",
-        "seats": 34
+        "mandates": 34
       },
       {
         "party": "Likud–Gesher–Tzomet",
-        "seats": 32
+        "mandates": 32
       },
       {
         "party": "Shas",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "National Religious Party",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Meretz",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Yisrael BaAliyah",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Hadash–Balad",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "United Torah Judaism",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Third Way",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "United Arab List",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Moledet",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -1709,46 +1709,46 @@
     "validVotes": "2,616,841",
     "registeredVoters": "3,409,015",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Labor",
-        "seats": 44
+        "mandates": 44
       },
       {
         "party": "Likud",
-        "seats": 32
+        "mandates": 32
       },
       {
         "party": "Meretz",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Tzomet",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "National Religious Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Shas",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "United Torah Judaism",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Moledet",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Arab Democratic Party",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -1833,66 +1833,66 @@
     "validVotes": "2,283,123",
     "registeredVoters": "2,894,267",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 40
+        "mandates": 40
       },
       {
         "party": "Alignment",
-        "seats": 39
+        "mandates": 39
       },
       {
         "party": "Shas",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Ratz",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "National Religious Party",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Hadash",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Tehiya",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Mapam",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Tzomet",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Moledet",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Shinui",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Degel HaTorah",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Progressive List for Peace",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Arab Democratic Party",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -1992,66 +1992,66 @@
     "validVotes": "2,073,321",
     "registeredVoters": "2,654,613",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Alignment",
-        "seats": 44
+        "mandates": 44
       },
       {
         "party": "Likud",
-        "seats": 41
+        "mandates": 41
       },
       {
         "party": "Tehiya–Tzomet",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "National Religious Party",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Shas",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Shinui",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Ratz",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Yahad",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Progressive List for Peace",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Morasha",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Tami",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Kach",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Ometz",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2147,46 +2147,46 @@
     "validVotes": "1,937,366",
     "registeredVoters": "2,490,014",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 48
+        "mandates": 48
       },
       {
         "party": "Alignment",
-        "seats": 47
+        "mandates": 47
       },
       {
         "party": "National Religious Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Hadash",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Tehiya",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Tami",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Telem",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Shinui",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Ratz",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2259,58 +2259,58 @@
     "validVotes": "1,747,820",
     "registeredVoters": "2,236,293",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Likud",
-        "seats": 43
+        "mandates": 43
       },
       {
         "party": "Alignment",
-        "seats": 32
+        "mandates": 32
       },
       {
         "party": "Democratic Movement for Change",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "National Religious Party",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Hadash",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Shlomtzion",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Left Camp of Israel",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Flatto-Sharon",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "United Arab List",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Poalei Agudat Yisrael",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Ratz",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Independent Liberals",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2396,7 +2396,7 @@
           "Arab Reform Movement"
         ]
       ],
-      "note": "Flatto-Sharon’s list won enough votes for two seats but had only one candidate, so it got one seat and the other seat was given by the next highest bid.",
+      "note": "Flatto-Sharon’s list won enough votes for two mandates but had only one candidate, so it got one mandate and the other mandate was given by the next highest bid.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2408,46 +2408,46 @@
     "validVotes": "1,566,855",
     "registeredVoters": "2,037,478",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Alignment",
-        "seats": 51
+        "mandates": 51
       },
       {
         "party": "Likud",
-        "seats": 39
+        "mandates": 39
       },
       {
         "party": "National Religious Party",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "Religious Torah Front",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Independent Liberals",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Rakah",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Ratz",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Progress and Development",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Moked",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Arab List for Bedouin and Villagers",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2532,58 +2532,58 @@
     "validVotes": "1,367,743",
     "registeredVoters": "1,758,685",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Alignment",
-        "seats": 56
+        "mandates": 56
       },
       {
         "party": "Gahal",
-        "seats": 26
+        "mandates": 26
       },
       {
         "party": "National Religious Party",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Independent Liberals",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "National List",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Rakah",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Progress and Development",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Poalei Agudat Yisrael",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Cooperation and Brotherhood",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "HaOlam HaZeh – Koah Hadash",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Free Centre",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Maki",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2649,7 +2649,7 @@
           "Progress and Development"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Progress and Development lost a seat because of its agreement: its leftovers were added to Cooperation and Brotherhood’s, and the Free Centre got the seat.",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Progress and Development lost a mandate because of its agreement: its leftovers were added to Cooperation and Brotherhood’s, and the Free Centre got the mandate.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2661,58 +2661,58 @@
     "validVotes": "1,206,728",
     "registeredVoters": "1,499,988",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Alignment",
-        "seats": 45
+        "mandates": 45
       },
       {
         "party": "Gahal",
-        "seats": 26
+        "mandates": 26
       },
       {
         "party": "National Religious Party",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "Rafi",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "Mapam",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Independent Liberals",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Rakah",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Progress and Development",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Poalei Agudat Yisrael",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Cooperation and Brotherhood",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "HaOlam HaZeh – Koah Hadash",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Maki",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -2782,7 +2782,7 @@
           "Progress and Development"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2794,50 +2794,50 @@
     "validVotes": "1,006,964",
     "registeredVoters": "1,274,280",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Mapai",
-        "seats": 42
+        "mandates": 42
       },
       {
         "party": "Herut",
-        "seats": 17
+        "mandates": 17
       },
       {
         "party": "Liberal Party",
-        "seats": 17
+        "mandates": 17
       },
       {
         "party": "National Religious Party",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Mapam",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Ahdut HaAvoda",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Maki",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Poalei Agudat Yisrael",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Cooperation and Brotherhood",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Progress and Development",
-        "seats": 2
+        "mandates": 2
       }
     ],
     "counting": {
@@ -2903,7 +2903,7 @@
           "Progress and Development"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -2915,54 +2915,54 @@
     "validVotes": "969,337",
     "registeredVoters": "1,218,724",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Mapai",
-        "seats": 47
+        "mandates": 47
       },
       {
         "party": "Herut",
-        "seats": 17
+        "mandates": 17
       },
       {
         "party": "National Religious Party",
-        "seats": 12
+        "mandates": 12
       },
       {
         "party": "Mapam",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "General Zionists",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Ahdut HaAvoda",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Religious Torah Front",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Progressive Party",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Maki",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Progress and Development",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Cooperation and Brotherhood",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Agriculture and Development",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -3032,7 +3032,7 @@
           "Progress and Development"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. The agreements moved a seat from Mapai to Cooperation and Brotherhood.",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. The agreements moved a mandate from Mapai to Cooperation and Brotherhood.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -3044,54 +3044,54 @@
     "validVotes": "853,219",
     "registeredVoters": "1,057,609",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Mapai",
-        "seats": 40
+        "mandates": 40
       },
       {
         "party": "Herut",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "General Zionists",
-        "seats": 13
+        "mandates": 13
       },
       {
         "party": "National Religious Party",
-        "seats": 11
+        "mandates": 11
       },
       {
         "party": "Ahdut HaAvoda",
-        "seats": 10
+        "mandates": 10
       },
       {
         "party": "Mapam",
-        "seats": 9
+        "mandates": 9
       },
       {
         "party": "Religious Torah Front",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Maki",
-        "seats": 6
+        "mandates": 6
       },
       {
         "party": "Progressive Party",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Democratic List for Israeli Arabs",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Progress and Work",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Agriculture and Development",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -3169,7 +3169,7 @@
           "Agriculture and Development"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Three of the five agreements had no effect because a list in each pair missed the 1% threshold.",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. Three of the five agreements had no effect because a list in each pair missed the 1% threshold.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -3181,66 +3181,66 @@
     "validVotes": "687,492",
     "registeredVoters": "924,885",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Mapai",
-        "seats": 45
+        "mandates": 45
       },
       {
         "party": "General Zionists",
-        "seats": 20
+        "mandates": 20
       },
       {
         "party": "Mapam",
-        "seats": 15
+        "mandates": 15
       },
       {
         "party": "Hapoel HaMizrachi",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Herut",
-        "seats": 8
+        "mandates": 8
       },
       {
         "party": "Maki",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Progressive Party",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Democratic List for Israeli Arabs",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Agudat Yisrael",
-        "seats": 3
+        "mandates": 3
       },
       {
         "party": "Sephardim and Oriental Communities",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Poalei Agudat Yisrael",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Mizrachi",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Progress and Work",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Yemenite Association",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Agriculture and Development",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -3314,7 +3314,7 @@
           "General Zionists"
         ]
       ],
-      "note": "From 1951 to 1969, the seats left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
+      "note": "From 1951 to 1969, the mandates left after full mandates went to the largest leftover votes (largest remainder), and a surplus agreement pair added its two leftovers together. ",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   },
@@ -3326,54 +3326,54 @@
     "validVotes": "434,684",
     "registeredVoters": "506,567",
     "partial": false,
-    "seats": [
+    "mandates": [
       {
         "party": "Mapai",
-        "seats": 46
+        "mandates": 46
       },
       {
         "party": "Mapam",
-        "seats": 19
+        "mandates": 19
       },
       {
         "party": "United Religious Front",
-        "seats": 16
+        "mandates": 16
       },
       {
         "party": "Herut",
-        "seats": 14
+        "mandates": 14
       },
       {
         "party": "General Zionists",
-        "seats": 7
+        "mandates": 7
       },
       {
         "party": "Progressive Party",
-        "seats": 5
+        "mandates": 5
       },
       {
         "party": "Sephardim and Oriental Communities",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Maki",
-        "seats": 4
+        "mandates": 4
       },
       {
         "party": "Democratic List of Nazareth",
-        "seats": 2
+        "mandates": 2
       },
       {
         "party": "Fighters’ List",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Women’s International Zionist Organization",
-        "seats": 1
+        "mandates": 1
       },
       {
         "party": "Yemenite Association",
-        "seats": 1
+        "mandates": 1
       }
     ],
     "counting": {
@@ -3451,7 +3451,7 @@
           "General Zionists"
         ]
       ],
-      "note": "There was no threshold yet, but a list needed 1/121 of the valid votes (3,592) for a seat. Seats were divided by the Hagenbach-Bischoff method: votes per seat = all valid votes ÷ 121, then the same highest-bid rule the Bader-Ofer law later kept.",
+      "note": "There was no threshold yet, but a list needed 1/121 of the valid votes (3,592) for a mandate. Mandates were divided by the Hagenbach-Bischoff method: votes per mandate = all valid votes ÷ 121, then the same highest-bid rule the Bader-Ofer law later kept.",
       "source": "Votes: Central Elections Committee results, from the Wikipedia results tables (English, checked against Hebrew). Agreements: Hebrew Wikipedia, citing the committee’s memoranda and the Official Gazette notices."
     }
   }

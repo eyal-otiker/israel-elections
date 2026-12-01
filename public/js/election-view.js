@@ -1,13 +1,13 @@
 // The "By election" view: one election's results and calculations.
-import { TOTAL_SEATS, whole, twoDecimals, parseCount, sum, ordinal, thresholdPercent } from './format.js';
-import { $, $select, $button, setText, labelRow, seatBar } from './dom.js';
+import { TOTAL_MANDATES, whole, twoDecimals, parseCount, sum, ordinal, thresholdPercent } from './format.js';
+import { $, $select, $button, setText, labelRow, mandateBar } from './dom.js';
 import { baderOfer } from './bader-ofer.js';
 import { largestRemainder } from './largest-remainder.js';
 import { state } from './state.js';
 
 /** @typedef {import('./types.js').Election} Election */
-/** @typedef {import('./types.js').SeatMethod} SeatMethod */
-/** @typedef {import('./types.js').SeatCalculation} SeatCalculation */
+/** @typedef {import('./types.js').MandateMethod} MandateMethod */
+/** @typedef {import('./types.js').MandateCalculation} MandateCalculation */
 /** @typedef {import('./types.js').PairSplit} PairSplit */
 
 /**
@@ -28,14 +28,14 @@ export function showElection(index) {
   setText('registeredVoters', e.registeredVoters);
   setText('didNotVote', didNotVote(e));
 
-  const maxSeats = e.seats[0].seats;
-  $('seatBars').replaceChildren(...e.seats.map(s =>
-    seatBar({ label: s.party, seats: s.seats, maxSeats })));
+  const maxMandates = e.mandates[0].mandates;
+  $('mandateBars').replaceChildren(...e.mandates.map(s =>
+    mandateBar({ label: s.party, mandates: s.mandates, maxMandates })));
   $('partialNote').hidden = !e.partial;
-  setText('partialSeats', sum(e.seats, 'seats'));
+  setText('partialMandates', sum(e.mandates, 'mandates'));
 
   showThreshold(e);
-  showSeatCalculation(e);
+  showMandateCalculation(e);
 }
 
 /**
@@ -47,8 +47,8 @@ function showThreshold(e) {
   const threshold = thresholdPercent(e.knesset);
   const validVotes = c ? c.validVotes : parseCount(e.validVotes);
   const rows = [e.knesset === 1
-    // 1949: no threshold yet, but a seat needed 1/121 of the valid votes.
-    ? labelRow('No threshold; a seat needed 1/121 of the valid votes', `${whole(validVotes / (TOTAL_SEATS + 1))} votes`)
+    // 1949: no threshold yet, but a mandate needed 1/121 of the valid votes.
+    ? labelRow('No threshold; a mandate needed 1/121 of the valid votes', `${whole(validVotes / (TOTAL_MANDATES + 1))} votes`)
     : labelRow('Electoral threshold',
       threshold + '%' + (validVotes ? ` = ${whole(validVotes * threshold / 100)} votes` : ''))];
 
@@ -72,49 +72,49 @@ function didNotVote(e) {
 
 /**
  * The wording of the calculation for each method.
- * @type {Record<SeatMethod, { name: string, votesPerSeat: string, level2: string, bid: string, pairSplit: (p: PairSplit) => string }>}
+ * @type {Record<MandateMethod, { name: string, votesPerMandate: string, level2: string, bid: string, pairSplit: (p: PairSplit) => string }>}
  */
 const METHOD_TEXT = {
   'bader-ofer': {
     name: 'Bader-Ofer',
-    votesPerSeat: 'Votes per seat (qualifying ÷ 120)',
-    level2: 'Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.',
+    votesPerMandate: 'Votes per mandate (qualifying ÷ 120)',
+    level2: 'Each agreement pair counts as one list: votes ÷ (mandates held + 1). The highest bid wins each mandate.',
     bid: 'bid',
     pairSplit: votesSplit,
   },
   'hagenbach-bischoff': {
     name: 'Hagenbach-Bischoff',
-    votesPerSeat: 'Votes per seat (all valid votes ÷ 121)',
-    level2: 'Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.',
+    votesPerMandate: 'Votes per mandate (all valid votes ÷ 121)',
+    level2: 'Each agreement pair counts as one list: votes ÷ (mandates held + 1). The highest bid wins each mandate.',
     bid: 'bid',
     pairSplit: votesSplit,
   },
   'largest-remainder': {
     name: 'largest-remainder',
-    votesPerSeat: 'Votes per seat (qualifying ÷ 120)',
+    votesPerMandate: 'Votes per mandate (qualifying ÷ 120)',
     level2: 'Each list’s leftover is its votes not used for full mandates; an agreement pair adds its two leftovers together. ' +
-      'The largest leftovers win the remaining seats.',
+      'The largest leftovers win the remaining mandates.',
     bid: 'leftover',
     pairSplit: ({ unit, split }) => {
       const [a, b] = unit.members;
-      return `leftovers ${whole(a.leftover)} + ${whole(b.leftover)}; ${unit.seats} seats → ${a.name} ${split[0]}, ${b.name} ${split[1]}`;
+      return `leftovers ${whole(a.leftover)} + ${whole(b.leftover)}; ${unit.mandates} mandates → ${a.name} ${split[0]}, ${b.name} ${split[1]}`;
     },
   },
 };
 
 /**
- * Bader-Ofer level 3 row: the pair's votes per seat, and each list's share.
+ * Bader-Ofer level 3 row: the pair's votes per mandate, and each list's share.
  * @param {PairSplit} p
  */
-function votesSplit({ unit, perSeat, split }) {
-  return `${unit.seats} seats; ${whole(unit.votes)} ÷ ${unit.seats} = ${whole(perSeat)} per seat → ` +
+function votesSplit({ unit, perMandate, split }) {
+  return `${unit.mandates} mandates; ${whole(unit.votes)} ÷ ${unit.mandates} = ${whole(perMandate)} per mandate → ` +
     `${unit.members[0].name} ${split[0]}, ${unit.members[1].name} ${split[1]}`;
 }
 
-// "How the seats were calculated": the full calculation if there are vote counts,
+// "How the mandates were calculated": the full calculation if there are vote counts,
 // otherwise a description of the method.
 /** @param {Election} e */
-function showSeatCalculation(e) {
+function showMandateCalculation(e) {
   const c = e.counting;
   $('levelsCounted').hidden = !c;
   $('levelsGeneric').hidden = !!c;
@@ -125,28 +125,28 @@ function showSeatCalculation(e) {
 
   const r = c.method === 'largest-remainder' ? largestRemainder(c) : baderOfer(c);
   const text = METHOD_TEXT[r.method];
-  const matches = e.seats.every(s => r.seatsByList[s.party] === s.seats);
+  const matches = e.mandates.every(s => r.mandatesByList[s.party] === s.mandates);
 
   $('level1Rows').replaceChildren(
     labelRow('Qualifying votes (valid votes minus lists under the threshold)', whole(r.qualifyingVotes)),
-    labelRow(text.votesPerSeat, whole(r.votesPerSeat)),
+    labelRow(text.votesPerMandate, whole(r.votesPerMandate)),
     ...r.lists.map(l => labelRow(l.name,
-      `${whole(l.votes)} ÷ ${whole(r.votesPerSeat)} = ${twoDecimals(l.votes / r.votesPerSeat)} → ${l.fullMandates}` +
-      (l.votes / r.votesPerSeat >= l.maxSeats + 1 ? ` (it had only ${l.maxSeats} candidate${l.maxSeats === 1 ? '' : 's'})` : ''))),
-    labelRow('Seats from full mandates', `${r.fullMandates} (${TOTAL_SEATS - r.fullMandates} left)`));
+      `${whole(l.votes)} ÷ ${whole(r.votesPerMandate)} = ${twoDecimals(l.votes / r.votesPerMandate)} → ${l.fullMandates}` +
+      (l.votes / r.votesPerMandate >= l.maxMandates + 1 ? ` (it had only ${l.maxMandates} candidate${l.maxMandates === 1 ? '' : 's'})` : ''))),
+    labelRow('From full mandates', `${r.fullMandates} (${TOTAL_MANDATES - r.fullMandates} left)`));
 
   const pairs = r.units.filter(u => u.members.length === 2).map(u => u.name).join('; ');
   setText('level2Method', text.level2);
   $('agreements').hidden = !pairs;
   setText('agreements', 'Effective agreements: ' + pairs);
   $('level2Rows').replaceChildren(...r.surplusRounds.map(s =>
-    labelRow('Seat ' + s.seat, `${s.name} · ${text.bid} ${whole(s.bid)} votes`)));
+    labelRow('Mandate ' + s.mandate, `${s.name} · ${text.bid} ${whole(s.bid)} votes`)));
 
   $('level3Rows').replaceChildren(...r.pairSplits.map(p => labelRow(p.unit.name, text.pairSplit(p))));
 
   setText('methodName', text.name);
   setText('countingNote', c.note || '');
-  setText('matchResult', matches ? 'it matches the official seats.' : 'it does NOT match the official seats — check the data.');
+  setText('matchResult', matches ? 'it matches the official mandates.' : 'it does NOT match the official mandates — check the data.');
   setText('countingSource', c.source ||
     'Votes: Central Elections Committee. Agreements: Times of Israel and Central Elections Committee notice.');
 }

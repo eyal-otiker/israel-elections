@@ -10,7 +10,7 @@
 <body>
 <main>
   <h1>Israel Election Results</h1>
-  <p class="sub">Choose a Knesset election, or a party, to see the results.<span id="dataSource"></span></p>
+  <p class="sub">Choose a Knesset election, or a party, to see the results.</p>
 
   <div class="tabs">
     <button id="tabElection" class="on">By election</button>
@@ -34,26 +34,26 @@
     <div class="date" id="electionDate"></div>
     <div class="stats four">
       <div class="stat"><b id="turnout"></b><span>Turnout</span></div>
-      <div class="stat"><b id="validVotes"></b><span>Valid votes</span></div>
       <div class="stat"><b id="registeredVoters"></b><span>Registered voters</span></div>
-      <div class="stat"><b id="didNotVote"></b><span>Did not vote (about)</span></div>
+      <div class="stat"><b id="validVotes"></b><span>Valid votes</span></div>
+      <div class="stat"><b id="didNotVote"></b><span>Did not vote</span></div>
     </div>
 
-    <h3>Seats won (out of 120)</h3>
-    <div id="seatBars"></div>
-    <p class="note" id="partialNote" hidden>Showing the leading parties only (<span id="partialSeats"></span> of 120 seats).</p>
+    <h3>Mandates won (out of 120)</h3>
+    <div id="mandateBars"></div>
+    <p class="note" id="partialNote" hidden>Showing the leading parties only (<span id="partialMandates"></span> of 120 mandates).</p>
 
     <h3 class="section">Lists that missed the electoral threshold</h3>
     <div id="thresholdRows"></div>
 
     <!-- The calculation opens and closes on click; closed when the page loads. -->
     <details class="fold">
-      <summary><h3>How the seats were calculated</h3></summary>
+      <summary><h3>How the mandates were calculated</h3></summary>
     <!-- Elections with vote counts: the full Bader-Ofer calculation -->
     <div id="levelsCounted">
       <details class="lvl"><summary><b>1. Full mandates</b></summary><div id="level1Rows"></div></details>
       <details class="lvl">
-        <summary><b>2. Surplus seats by surplus-vote agreements</b></summary>
+        <summary><b>2. Surplus mandates by surplus-vote agreements</b></summary>
         <p id="level2Method"></p>
         <p id="agreements"></p>
         <div id="level2Rows"></div>
@@ -67,9 +67,9 @@
     </div>
     <!-- Elections without vote counts: how the method works -->
     <div id="levelsGeneric">
-      <details class="lvl"><summary><b>1. Full mandates</b></summary><p>Each list’s votes ÷ votes per seat; the whole number is its full mandates.</p></details>
-      <details class="lvl"><summary><b>2. Surplus seats by surplus-vote agreements</b></summary><p>Remaining seats go one at a time to the list or agreement pair with the highest votes ÷ (seats held + 1).</p></details>
-      <details class="lvl"><summary><b>3. Separating the parties from the agreements</b></summary><p>A pair’s seats are divided between its two parties by the same method.</p></details>
+      <details class="lvl"><summary><b>1. Full mandates</b></summary><p>Each list’s votes ÷ votes per mandate; the whole number is its full mandates.</p></details>
+      <details class="lvl"><summary><b>2. Surplus mandates by surplus-vote agreements</b></summary><p>Remaining mandates go one at a time to the list or agreement pair with the highest votes ÷ (mandates held + 1).</p></details>
+      <details class="lvl"><summary><b>3. Separating the parties from the agreements</b></summary><p>A pair’s mandates are divided between its two parties by the same method.</p></details>
       <p class="note">Figures for this election are not added yet.<span id="preBaderOfer"> This election is before the Bader-Ofer law, so these levels may not apply to it.</span></p>
     </div>
     </details>
@@ -96,39 +96,39 @@
 
     <div id="partyOut">
       <h2 id="partyTitle"></h2>
-      <div class="date bars-only">Seats won in each election it appears in</div>
-      <div class="date graph-only">Seats won in each election (out of 120)</div>
+      <div class="date bars-only">Mandates won in each election it appears in</div>
+      <div class="date graph-only">Mandates won in each election (out of 120)</div>
       <div class="stats">
-        <div class="stat"><b id="partyCount"></b><span>Elections with seats</span></div>
+        <div class="stat"><b id="partyCount"></b><span>Elections with mandates</span></div>
         <div class="stat"><b id="partyPeak"></b><span>Peak (<span id="partyPeakDate"></span>)</span></div>
         <div class="stat"><b id="partyLatest"></b><span>Latest (<span id="partyLatestDate"></span>)</span></div>
       </div>
 
       <div class="bars-only">
         <div id="partyBars"></div>
-        <p class="note">Only elections where the party appears in the results on this page are shown. A missing election means it won no seats or did not run. Small text is the list it ran under that year. Click a row to open that election.</p>
+        <p class="note">Only elections where the party appears in the results on this page are shown. A missing election means it won no mandates or did not run. Small text is the list it ran under that year. Click a row to open that election.</p>
       </div>
 
       <div class="graph-only">
         <div id="chartWrap" class="chart-wrap">
-          <svg class="chart" viewBox="0 0 720 340" width="100%" role="img" aria-label="Seats by election">
+          <svg class="chart" viewBox="0 0 720 340" width="100%" role="img" aria-label="Mandates by election">
             <g id="chartPlot"></g>
             <circle id="ring" r="8"></circle>
           </svg>
-          <div id="tip" class="tip" hidden><b id="tipParty"></b><span id="tipListLine"><br>List: <span id="tipList"></span></span><br><span id="tipDate"></span><br><b><span id="tipSeats"></span> seats</b> · <span id="tipPercent"></span>% of the Knesset</div>
+          <div id="tip" class="tip" hidden><b id="tipParty"></b><span id="tipListLine"><br>List: <span id="tipList"></span></span><br><span id="tipDate"></span><br><b><span id="tipMandates"></span> mandates</b> · <span id="tipPercent"></span>% of the Knesset</div>
         </div>
         <div class="legend" id="legend"></div>
-        <p class="note">Each dot is one election; hover or tap a dot for details. A dashed line means the party won no seats, or did not run, in the election(s) in between.</p>
+        <p class="note">Each dot is one election; hover or tap a dot for details. A dashed line means the party won no mandates, or did not run, in the election(s) in between.</p>
       </div>
     </div>
   </div>
 
-  <p class="note">Seat results are out of 120. Turnout and vote totals for 1949–2022 come from the Central Elections Committee figures; 2026 figures are from the Israel Democracy Institute’s table of the Central Elections Committee results. Data as of Nov 29, 2026.</p>
+  <p class="note">Mandate results are out of 120. Turnout and vote totals for 1949–2022 come from the Central Elections Committee figures; 2026 figures are from the Israel Democracy Institute’s table of the Central Elections Committee results. Data as of Nov 29, 2026.</p>
 </main>
 
 <!-- Repeated pieces, copied by js/dom.js -->
 <template id="barTemplate">
-  <div class="row"><span><span class="bar-label"></span><small class="list" hidden></small></span><meter class="seat-meter" min="0"></meter><span class="n"><span class="bar-seats"></span><small class="bar-percent"></small></span></div>
+  <div class="row"><span><span class="bar-label"></span><small class="list" hidden></small></span><meter class="mandate-meter" min="0"></meter><span class="n"><span class="bar-mandates"></span><small class="bar-percent"></small></span></div>
 </template>
 <template id="rowTemplate">
   <div class="crow"><span></span><b></b></div>

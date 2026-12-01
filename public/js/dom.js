@@ -1,5 +1,5 @@
 // Small helpers for filling in the page. The markup itself lives in index.html.
-import { seatPercent } from './format.js';
+import { mandatePercent } from './format.js';
 
 /**
  * The element with this id.
@@ -52,19 +52,19 @@ export function labelRow(label, value) {
 }
 
 /**
- * @typedef {object} SeatBarOptions
+ * @typedef {object} MandateBarOptions
  * @property {string} label
  * @property {string | null} [list]         Small text under the label
- * @property {number} seats
- * @property {number} maxSeats              The longest bar's seats
+ * @property {number} mandates
+ * @property {number} maxMandates              The longest bar's mandates
  * @property {number} [electionIndex]       Makes the row a link to that election
  */
 
 /**
- * One horizontal seat bar.
- * @param {SeatBarOptions} options
+ * One horizontal mandate bar.
+ * @param {MandateBarOptions} options
  */
-export function seatBar({ label, list, seats, maxSeats, electionIndex }) {
+export function mandateBar({ label, list, mandates, maxMandates, electionIndex }) {
   const bar = fromTemplate('barTemplate');
   find(bar, '.bar-label').textContent = label;
   if (list) {
@@ -72,12 +72,12 @@ export function seatBar({ label, list, seats, maxSeats, electionIndex }) {
     small.textContent = list;
     small.hidden = false;
   }
-  // A <meter>: its value out of the longest bar's seats; style.css draws it.
+  // A <meter>: its value out of the longest bar's mandates; style.css draws it.
   const meter = /** @type {HTMLMeterElement} */ (find(bar, 'meter'));
-  meter.max = maxSeats;
-  meter.value = seats;
-  find(bar, '.bar-seats').textContent = String(seats);
-  find(bar, '.bar-percent').textContent = seatPercent(seats) + '%';
+  meter.max = maxMandates;
+  meter.value = mandates;
+  find(bar, '.bar-mandates').textContent = String(mandates);
+  find(bar, '.bar-percent').textContent = mandatePercent(mandates) + '%';
   if (electionIndex !== undefined) {
     bar.classList.add('link');
     bar.dataset.i = String(electionIndex);
