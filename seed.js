@@ -16,11 +16,14 @@ const SOURCES = {
   const client = new MongoClient(uri);
   await client.connect();
   for (const [collection, file] of Object.entries(SOURCES)) {
+    /** @type {{ _id: number | string }[]} */
     const docs = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', file), 'utf8'));
-    const result = await client.db(dbName).collection(collection).bulkWrite(
+    /** @type {import('mongodb').Collection<{ _id: number | string }>} */
+    const target = client.db(dbName).collection(collection);
+    const result = await target.bulkWrite(
       docs.map(d => ({ replaceOne: { filter: { _id: d._id }, replacement: d, upsert: true } }))
     );
     console.log(`${collection}: ${result.upsertedCount} inserted, ${result.modifiedCount} updated, ${docs.length} total.`);
   }
   await client.close();
-})().catch(err => { console.error(err); process.exit(1); });
+})().catch((/** @type {unknown} */ err) => { console.error(err); process.exit(1); });

@@ -4,19 +4,37 @@
 // If the server can't be reached, the page falls back to the offline copy in data.js
 // (made by `npm run build:offline`).
 import { ordinal } from './format.js';
-import { $, setText } from './dom.js';
+import { $, $select, setText } from './dom.js';
 import { state } from './state.js';
 import { showElection } from './election-view.js';
 import { showPartyView, updateTooltip } from './party-view.js';
 
+/** @typedef {import('./types.js').Election} Election */
+/** @typedef {import('./types.js').PartyGroup} PartyGroup */
+/** @typedef {import('./types.js').PartyLine} PartyLine */
+/** @typedef {{ elections: Election[], groups: PartyGroup[], source: string }} LoadedData */
+
+/**
+ * The offline copy that data.js puts on `window`.
+ * @typedef {Window & { ELECTIONS?: Election[], PARTY_GROUPS?: PartyGroup[] }} WindowWithData
+ */
+
 // ---------- Loading ----------
 
+/**
+ * @param {string} url
+ * @returns {Promise<unknown>}
+ */
 async function getJson(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.json();
 }
 
+/**
+ * @param {string} src
+ * @returns {Promise<Event>}
+ */
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -27,21 +45,28 @@ function loadScript(src) {
   });
 }
 
+/** @returns {Promise<LoadedData>} */
 async function loadData() {
   try {
-    const [elections, groups] = await Promise.all([getJson('/api/elections'), getJson('/api/party-groups')]);
+    const [elections, groups] = /** @type {[Election[], PartyGroup[]]} */ (
+      await Promise.all([getJson('/api/elections'), getJson('/api/party-groups')]));
     return { elections, groups, source: 'MongoDB' };
   } catch (err) {
     // Server not reachable: use the offline copy, if there is one.
     await loadScript('data.js').catch(() => {});
-    if (!window.ELECTIONS) throw err;
-    return { elections: window.ELECTIONS, groups: window.PARTY_GROUPS || [], source: 'offline copy in data.js, not MongoDB' };
+    const offline = /** @type {WindowWithData} */ (window);
+    if (!offline.ELECTIONS) throw err;
+    return { elections: offline.ELECTIONS, groups: offline.PARTY_GROUPS || [], source: 'offline copy in data.js, not MongoDB' };
   }
 }
 
 // ---------- Setup ----------
 
-// Party lines: the groups from the database first, then every list name, A to Z.
+/**
+ * Party lines: the groups from the database first, then every list name, A to Z.
+ * @param {PartyGroup[]} groups
+ * @returns {PartyLine[]}
+ */
 function buildPartyLines(groups) {
   /** @type {string[]} */
   const allParties = state.elections.flatMap(e => e.seats.map(s => s.party));
@@ -52,15 +77,21 @@ function buildPartyLines(groups) {
     .concat(names.map(name => ({ name, members: [name] })));
 }
 
+/** @param {number} groupCount   How many party lines are groups (they come first) */
 function fillPickers(groupCount) {
   // e.g. "2026 – October · 26th Knesset"
   $('electionSelect').replaceChildren(...state.elections.map((e, i) =>
-    new Option(`${e.date.replace(/^(\w+) \d+, (\d+)$/, '$2 – $1')} · ${ordinal(e.knesset)} Knesset`, i)));
+    new Option(`${e.date.replace(/^(\w+) \d+, (\d+)$/, '$2 – $1')} · ${ordinal(e.knesset)} Knesset`, String(i))));
 
+  /**
+   * @param {string} label
+   * @param {PartyLine[]} lines
+   * @param {number} offset   Index of the first line in state.partyLines
+   */
   const group = (label, lines, offset) => {
     const optgroup = document.createElement('optgroup');
     optgroup.label = label;
-    optgroup.append(...lines.map((line, i) => new Option(line.name, i + offset)));
+    optgroup.append(...lines.map((line, i) => new Option(line.name, String(i + offset))));
     return optgroup;
   };
   const partyOptions = () => [
@@ -68,9 +99,10 @@ function fillPickers(groupCount) {
     group('Each list by its exact name', state.partyLines.slice(groupCount), groupCount),
   ];
   $('partySelect').replaceChildren(...partyOptions());
-  $('compareSelect').replaceChildren(new Option('None', -1), ...partyOptions());
+  $('compareSelect').replaceChildren(new Option('None', '-1'), ...partyOptions());
 }
 
+/** @param {'election' | 'party'} tab */
 function switchTab(tab) {
   const party = tab === 'party';
   $('electionPicker').hidden = party;
@@ -80,6 +112,7 @@ function switchTab(tab) {
   $('tabParty').classList.toggle('on', party);
 }
 
+/** @param {boolean} on */
 function setGraphMode(on) {
   state.graphMode = on;
   $('viewBars').classList.toggle('on', !on);
@@ -90,22 +123,23 @@ function setGraphMode(on) {
 function connectEvents() {
   $('tabElection').onclick = () => switchTab('election');
   $('tabParty').onclick = () => switchTab('party');
-  $('electionSelect').onchange = () => showElection($('electionSelect').value);
-  $('olderButton').onclick = () => showElection(+$('electionSelect').value + 1);
-  $('newerButton').onclick = () => showElection(+$('electionSelect').value - 1);
+  $('electionSelect').onchange = () => showElection($select('electionSelect').value);
+  $('olderButton').onclick = () => showElection(+$select('electionSelect').value + 1);
+  $('newerButton').onclick = () => showElection(+$select('electionSelect').value - 1);
   $('partySelect').onchange = showPartyView;
   $('compareSelect').onchange = showPartyView;
   $('viewBars').onclick = () => setGraphMode(false);
   $('viewGraph').onclick = () => setGraphMode(true);
   $('partyBars').onclick = ev => {
-    const row = ev.target.closest('.row');
+    const row = /** @type {HTMLElement | null} */ (/** @type {Element} */ (ev.target).closest('.row'));
     if (!row) return;
     switchTab('election');
-    showElection(row.dataset.i);
+    showElection(/** @type {string} */ (row.dataset.i));
   };
-  $('chartWrap').onclick = ev => updateTooltip(ev.target);
+  $('chartWrap').onclick = ev => updateTooltip(/** @type {Element} */ (ev.target));
 }
 
+/** @param {LoadedData} data */
 function start({ elections, groups, source }) {
   state.elections = elections.slice().sort((a, b) => b.knesset - a.knesset);
   state.partyLines = buildPartyLines(groups);
@@ -117,7 +151,7 @@ function start({ elections, groups, source }) {
   setText('dataSource', ` (Data source: ${source}.)`);
 }
 
-loadData().then(start).catch(err => {
+loadData().then(start).catch((/** @type {Error} */ err) => {
   $('loadError').hidden = false;
   setText('loadError', `Could not load the data (${err.message}). Start the server with "npm start" and ` +
     'open http://localhost:3000 — do not open index.html directly.');

@@ -1,15 +1,22 @@
 // The "By election" view: one election's results and calculations.
 import { TOTAL_SEATS, MAJORITY, whole, twoDecimals, seatPercent, parseCount, sum, ordinal, thresholdPercent, highest } from './format.js';
-import { $, setText, labelRow, seatBar } from './dom.js';
+import { $, $select, $button, setText, labelRow, seatBar } from './dom.js';
 import { baderOfer } from './bader-ofer.js';
 import { state } from './state.js';
 
+/** @typedef {import('./types.js').Election} Election */
+/** @typedef {import('./types.js').Bloc} Bloc */
+
+/**
+ * Shows one election.
+ * @param {number | string} index   Position in state.elections (0 = newest)
+ */
 export function showElection(index) {
   index = +index;
   const e = state.elections[index];
-  $('electionSelect').value = index;
-  $('olderButton').disabled = index >= state.elections.length - 1;
-  $('newerButton').disabled = index <= 0;
+  $select('electionSelect').value = String(index);
+  $button('olderButton').disabled = index >= state.elections.length - 1;
+  $button('newerButton').disabled = index <= 0;
 
   setText('electionTitle', `${ordinal(e.knesset)} Knesset`);
   setText('electionDate', e.date);
@@ -29,13 +36,17 @@ export function showElection(index) {
   showSeatCalculation(e);
 }
 
-// "Lists that missed the electoral threshold": the only place the threshold is shown.
+/**
+ * "Lists that missed the electoral threshold": the only place the threshold is shown.
+ * @param {Election} e
+ */
 function showThreshold(e) {
   const c = e.counting;
   const threshold = thresholdPercent(e.knesset);
   const validVotes = c ? c.validVotes : parseCount(e.validVotes);
   const rows = [labelRow('Electoral threshold',
     threshold + '%' + (validVotes ? ` = ${whole(validVotes * threshold / 100)} votes` : ''))];
+  /** @type {string} */
   let noteText;
 
   if (!c) {
@@ -58,11 +69,13 @@ function showThreshold(e) {
 
 // "Calculations": quick facts worked out from the seats and the totals.
 // (The threshold, valid votes and seat totals are shown elsewhere on the page, so not here.)
+/** @param {Election} e */
 function showSummary(e) {
   const validVotes = parseCount(e.validVotes);
   const registered = e.registeredVoters === '—' ? 0 : parseCount(e.registeredVoters);
   const turnout = parseFloat(e.turnout);
   const [first, second] = e.seats;
+  /** @type {HTMLElement[]} */
   const rows = [];
 
   rows.push(labelRow('Largest party', `${first.party} — ${first.seats} seats (${seatPercent(first.seats)}% of the Knesset)`));
@@ -78,7 +91,10 @@ function showSummary(e) {
   $('summaryRows').replaceChildren(...rows);
 }
 
-// e.g. "53 + 48 + 19 = 120; the Netanyahu bloc was 8 short of 61"
+/**
+ * e.g. "53 + 48 + 19 = 120; the Netanyahu bloc was 8 short of 61"
+ * @param {Bloc[]} blocs
+ */
 function blocMath(blocs) {
   const biggest = highest(blocs, 'seats');
   const verdict = biggest.seats >= MAJORITY
@@ -89,6 +105,7 @@ function blocMath(blocs) {
 
 // "How the seats were calculated": the full calculation if there are vote counts,
 // otherwise a description of the method.
+/** @param {Election} e */
 function showSeatCalculation(e) {
   const c = e.counting;
   $('levelsCounted').hidden = !c;

@@ -1,13 +1,49 @@
 // Small helpers for filling in the page. The markup itself lives in index.html.
 import { seatPercent } from './format.js';
 
-export const $ = id => document.getElementById(id);
-export const setText = (id, text) => { $(id).textContent = text; };
+/**
+ * The element with this id.
+ * @param {string} id
+ * @returns {HTMLElement}
+ */
+export const $ = id => /** @type {HTMLElement} */ (document.getElementById(id));
 
-// A copy of a <template> from index.html.
-const fromTemplate = id => $(id).content.firstElementChild.cloneNode(true);
+/**
+ * A <select> or <button> by id, typed so `.value` / `.disabled` are known.
+ * @param {string} id
+ */
+export const $select = id => /** @type {HTMLSelectElement} */ ($(id));
+/** @param {string} id */
+export const $button = id => /** @type {HTMLButtonElement} */ ($(id));
 
-// A "label ........ value" row.
+/**
+ * @param {string} id
+ * @param {string | number} text
+ */
+export const setText = (id, text) => { $(id).textContent = String(text); };
+
+/**
+ * A copy of a <template> from index.html.
+ * @param {string} id
+ * @returns {HTMLElement}
+ */
+const fromTemplate = id => {
+  const template = /** @type {HTMLTemplateElement} */ ($(id));
+  return /** @type {HTMLElement} */ (/** @type {Element} */ (template.content.firstElementChild).cloneNode(true));
+};
+
+/**
+ * An element inside `parent`, found by CSS selector.
+ * @param {HTMLElement} parent
+ * @param {string} selector
+ */
+const find = (parent, selector) => /** @type {HTMLElement} */ (parent.querySelector(selector));
+
+/**
+ * A "label ........ value" row.
+ * @param {string} label
+ * @param {string} value
+ */
 export function labelRow(label, value) {
   const row = fromTemplate('rowTemplate');
   row.children[0].textContent = label;
@@ -15,41 +51,60 @@ export function labelRow(label, value) {
   return row;
 }
 
-// One horizontal seat bar.
-//   list:          small text under the label (optional)
-//   first:         colour it as the largest party
-//   electionIndex: makes the row a link to that election
+/**
+ * @typedef {object} SeatBarOptions
+ * @property {string} label
+ * @property {string | null} [list]         Small text under the label
+ * @property {number} seats
+ * @property {number} maxSeats              The longest bar's seats
+ * @property {boolean} [first]              Colour it as the largest party
+ * @property {number} [electionIndex]       Makes the row a link to that election
+ */
+
+/**
+ * One horizontal seat bar.
+ * @param {SeatBarOptions} options
+ */
 export function seatBar({ label, list, seats, maxSeats, first = false, electionIndex }) {
   const bar = fromTemplate('barTemplate');
-  bar.querySelector('.bar-label').textContent = label;
+  find(bar, '.bar-label').textContent = label;
   if (list) {
-    const small = bar.querySelector('.list');
+    const small = find(bar, '.list');
     small.textContent = list;
     small.hidden = false;
   }
-  bar.querySelector('.fill').style.width = (seats / maxSeats * 100) + '%';
-  bar.querySelector('.bar-seats').textContent = seats;
-  bar.querySelector('.bar-percent').textContent = seatPercent(seats) + '%';
+  find(bar, '.fill').style.width = (seats / maxSeats * 100) + '%';
+  find(bar, '.bar-seats').textContent = String(seats);
+  find(bar, '.bar-percent').textContent = seatPercent(seats) + '%';
   bar.classList.toggle('first', first);
   if (electionIndex !== undefined) {
     bar.classList.add('link');
-    bar.dataset.i = electionIndex;
+    bar.dataset.i = String(electionIndex);
   }
   return bar;
 }
 
-// A legend entry for graph series number `n`.
+/**
+ * A legend entry for graph series number `n`.
+ * @param {string} name
+ * @param {number} n
+ */
 export function legendItem(name, n) {
   const item = fromTemplate('legendTemplate');
-  item.querySelector('i').className = 'key' + n;
-  item.querySelector('.legend-name').textContent = name;
+  find(item, 'i').className = 'key' + n;
+  find(item, '.legend-name').textContent = name;
   return item;
 }
 
-// An SVG element, e.g. svgElement('line', { x1: 0, y1: 0, ... }).
+/**
+ * An SVG element, e.g. svgElement('line', { x1: 0, y1: 0, ... }).
+ * @param {string} tag
+ * @param {Record<string, string | number>} attrs
+ * @param {string | number} [text]
+ */
 export function svgElement(tag, attrs, text) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
-  if (text !== undefined) el.textContent = text;
+  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, String(value));
+  if (text !== undefined) el.textContent = String(text);
   return el;
 }

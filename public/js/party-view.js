@@ -1,7 +1,19 @@
 // The "By party" view: one party's seats over time, as bars or as a graph.
 import { seatPercent, shortDate, dateAsYear, highest } from './format.js';
-import { $, setText, seatBar, legendItem, svgElement } from './dom.js';
+import { $, $select, setText, seatBar, legendItem, svgElement } from './dom.js';
 import { state } from './state.js';
+
+/** @typedef {import('./types.js').Election} Election */
+/** @typedef {import('./types.js').PartyLine} PartyLine */
+
+/**
+ * One election where a list of the party line won seats.
+ * @typedef {object} PartyResult
+ * @property {number} index         Position in state.elections
+ * @property {Election} election
+ * @property {string} list          The list's exact name in that election
+ * @property {number} seats
+ */
 
 // Chart size and margins, in SVG units (matches the viewBox in index.html).
 const CHART = { width: 720, height: 340, left: 44, right: 16, top: 16, bottom: 34, fromYear: 1948, toYear: 2028 };
@@ -12,8 +24,13 @@ export function showPartyView() {
   else showPartyBars();
 }
 
-// Every election where one of the party line's lists won seats, newest first.
+/**
+ * Every election where one of the party line's lists won seats, newest first.
+ * @param {PartyLine} partyLine
+ * @returns {PartyResult[]}
+ */
 function partyResults(partyLine) {
+  /** @type {PartyResult[]} */
   const results = [];
   state.elections.forEach((e, index) => {
     e.seats.forEach(s => {
@@ -23,6 +40,11 @@ function partyResults(partyLine) {
   return results;
 }
 
+/**
+ * @param {number} count          How many elections the party won seats in
+ * @param {PartyResult} peak
+ * @param {PartyResult} latest
+ */
 function showStats(count, peak, latest) {
   setText('partyCount', count);
   setText('partyPeak', peak.seats);
@@ -33,7 +55,7 @@ function showStats(count, peak, latest) {
 
 // Bars: one bar per election, newest first. Clicking a bar opens that election.
 function showPartyBars() {
-  const line = state.partyLines[+$('partySelect').value];
+  const line = state.partyLines[+$select('partySelect').value];
   const results = partyResults(line);
   const maxSeats = highest(results, 'seats').seats;
 
@@ -48,17 +70,21 @@ function showPartyBars() {
 
 // Graph: seats over time, optionally compared with a second party.
 function showPartyGraph() {
-  const compareIndex = +$('compareSelect').value;
-  const lines = [state.partyLines[+$('partySelect').value]];
+  const compareIndex = +$select('compareSelect').value;
+  const lines = [state.partyLines[+$select('partySelect').value]];
   if (compareIndex >= 0) lines.push(state.partyLines[compareIndex]);
   const series = lines.map(line => partyResults(line).reverse()); // oldest first
 
   const { width: W, height: H, left, right, top, bottom, fromYear, toYear } = CHART;
   const maxSeats = Math.max(...series.flat().map(r => r.seats));
   const yMax = Math.max(20, Math.ceil(maxSeats / 20) * 20);
+  /** @param {string} date */
   const x = date => left + (dateAsYear(date) - fromYear) / (toYear - fromYear) * (W - left - right);
+  /** @param {number} year */
   const xYear = year => left + (year - fromYear) / (toYear - fromYear) * (W - left - right);
+  /** @param {number} seats */
   const y = seats => top + (1 - seats / yMax) * (H - top - bottom);
+  /** @type {Element[]} */
   const nodes = [];
 
   // Grid lines with seat labels, and year labels along the bottom.
@@ -75,6 +101,7 @@ function showPartyGraph() {
     // Lines between elections; dashed when the party is missing from the election(s) in between.
     for (let i = 1; i < results.length; i++) {
       const a = results[i - 1], b = results[i];
+      /** @type {Record<string, string | number>} */
       const attrs = { class: 'series' + n, x1: x(a.election.date), y1: y(a.seats), x2: x(b.election.date), y2: y(b.seats), 'stroke-width': 2.5 };
       if (b.index - a.index !== -1) attrs['stroke-dasharray'] = '5 5';
       nodes.push(svgElement('line', attrs));
@@ -106,20 +133,26 @@ function hideTooltip() {
   $('ring').setAttribute('visibility', 'hidden');
 }
 
-// Shows the tooltip for a clicked dot, or hides it when clicking elsewhere on the chart.
-export function updateTooltip(target) {
-  if (!target.classList.contains('hit')) return hideTooltip();
+/**
+ * Shows the tooltip for a clicked dot, or hides it when clicking elsewhere on the chart.
+ * @param {Element} clicked
+ */
+export function updateTooltip(clicked) {
+  if (!clicked.classList.contains('hit')) return hideTooltip();
+  const target = /** @type {SVGElement} */ (clicked);
 
   const ring = $('ring'), tip = $('tip');
-  ring.setAttribute('cx', target.getAttribute('cx'));
-  ring.setAttribute('cy', target.getAttribute('cy'));
+  ring.setAttribute('cx', target.getAttribute('cx') ?? '');
+  ring.setAttribute('cy', target.getAttribute('cy') ?? '');
   ring.setAttribute('visibility', 'visible');
 
-  const party = target.dataset.n, list = target.dataset.l, seats = +target.dataset.s;
+  // The dot's data, set in showPartyGraph: party line, list name, date and seats.
+  const { n: party = '', l: list = '', d: date = '', s: seatText = '0' } = target.dataset;
+  const seats = +seatText;
   setText('tipParty', party);
   $('tipListLine').hidden = list === party;
   setText('tipList', list);
-  setText('tipDate', target.dataset.d);
+  setText('tipDate', date);
   setText('tipSeats', seats);
   setText('tipPercent', seatPercent(seats));
   tip.hidden = false;

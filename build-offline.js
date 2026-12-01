@@ -4,9 +4,17 @@
 const fs = require('fs');
 const path = require('path');
 
+/** @typedef {import('./public/js/types.js').Election} Election */
+/** @typedef {import('./public/js/types.js').PartyGroup} PartyGroup */
+
+/**
+ * Reads a JSON file from data/.
+ * @param {string} file
+ * @returns {unknown}
+ */
 const read = file => JSON.parse(fs.readFileSync(path.join(__dirname, 'data', file), 'utf8'));
-const elections = read('elections.json').sort((a, b) => b.knesset - a.knesset);
-const groups = read('party-groups.json').sort((a, b) => a.order - b.order);
+const elections = /** @type {Election[]} */ (read('elections.json')).sort((a, b) => b.knesset - a.knesset);
+const groups = /** @type {PartyGroup[]} */ (read('party-groups.json')).sort((a, b) => a.order - b.order);
 
 fs.writeFileSync(
   path.join(__dirname, 'public', 'data.js'),

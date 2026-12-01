@@ -1,0 +1,16 @@
+{
+  // Type-checks the JavaScript files in the editor. "noImplicitAny" marks anything without a type.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noImplicitAny": true,
+    "useUnknownInCatchVariables": true,
+    "strictNullChecks": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["*.js", "public/js/*.js"]
+}
