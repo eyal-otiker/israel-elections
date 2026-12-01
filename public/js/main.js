@@ -43,8 +43,10 @@ async function loadData() {
 
 // Party lines: the groups from the database first, then every list name, A to Z.
 function buildPartyLines(groups) {
+  /** @type {string[]} */
   const allParties = state.elections.flatMap(e => e.seats.map(s => s.party));
-  const names = [...new Set(allParties)]; // each party once
+  /** @type {string[]} each party once */
+  const names = [...new Set(allParties)];
   names.sort((a, b) => a.localeCompare(b));
   return groups.map(g => ({ name: g.name, members: g.members }))
     .concat(names.map(name => ({ name, members: [name] })));
