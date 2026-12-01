@@ -78,15 +78,20 @@
   <!-- ================= "By party" view ================= -->
   <!-- Elements marked bars-only / graph-only are shown only in that mode (see style.css). -->
   <div class="card" id="partyCard" hidden>
-    <label for="partySelect">Party</label>
-    <select id="partySelect" class="full"></select>
-    <div class="tabs small">
-      <button id="viewBars" class="on">Bars</button>
-      <button id="viewGraph">Graph</button>
-    </div>
-    <div id="compareWrap" class="graph-only">
-      <label for="compareSelect">Compare with (optional)</label>
-      <select id="compareSelect" class="full"></select>
+    <!-- The pickers and the Bars/Graph switch share one row (they wrap on narrow screens). -->
+    <div class="party-controls">
+      <div class="field">
+        <label for="partySelect">Party</label>
+        <select id="partySelect" class="full"></select>
+      </div>
+      <div class="field graph-only" id="compareWrap">
+        <label for="compareSelect">Compare with (optional)</label>
+        <select id="compareSelect" class="full"></select>
+      </div>
+      <div class="tabs small">
+        <button id="viewBars" class="on">Bars</button>
+        <button id="viewGraph">Graph</button>
+      </div>
     </div>
 
     <div id="partyOut">
@@ -101,7 +106,7 @@
 
       <div class="bars-only">
         <div id="partyBars"></div>
-        <p class="note">Only elections where the party appears in the results on this page are shown. A missing election means it won no seats or did not run, or, for 1951, 1955, 1961 and 1965–1988, is not among the leading parties listed. Small text is the list it ran under that year. Click a row to open that election.</p>
+        <p class="note">Only elections where the party appears in the results on this page are shown. A missing election means it won no seats or did not run. Small text is the list it ran under that year. Click a row to open that election.</p>
       </div>
 
       <div class="graph-only">
@@ -113,7 +118,7 @@
           <div id="tip" class="tip" hidden><b id="tipParty"></b><span id="tipListLine"><br>List: <span id="tipList"></span></span><br><span id="tipDate"></span><br><b><span id="tipSeats"></span> seats</b> · <span id="tipPercent"></span>% of the Knesset</div>
         </div>
         <div class="legend" id="legend"></div>
-        <p class="note">Each dot is one election; hover or tap a dot for details. A dashed line means the party was not in the results of the election(s) in between: it won no seats or did not run, or, for 1951, 1955, 1961 and 1965–1988, is not among the leading parties listed.</p>
+        <p class="note">Each dot is one election; hover or tap a dot for details. A dashed line means the party won no seats, or did not run, in the election(s) in between.</p>
       </div>
     </div>
   </div>

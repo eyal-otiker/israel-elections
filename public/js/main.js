@@ -7,7 +7,7 @@ import { ordinal } from './format.js';
 import { $, $select, setText } from './dom.js';
 import { state } from './state.js';
 import { showElection } from './election-view.js';
-import { showPartyView, updateTooltip } from './party-view.js';
+import { showPartyView, updateTooltip, hideTooltip } from './party-view.js';
 
 /** @typedef {import('./types.js').Election} Election */
 /** @typedef {import('./types.js').PartyGroup} PartyGroup */
@@ -136,6 +136,9 @@ function connectEvents() {
     switchTab('election');
     showElection(/** @type {string} */ (row.dataset.i));
   };
+  // Graph tooltip: shown while the mouse is over a dot; click (tap) works too, for touch screens.
+  $('chartWrap').onmouseover = ev => updateTooltip(/** @type {Element} */ (ev.target));
+  $('chartWrap').onmouseleave = hideTooltip;
   $('chartWrap').onclick = ev => updateTooltip(/** @type {Element} */ (ev.target));
 }
 

@@ -128,18 +128,18 @@ function showPartyGraph() {
   hideTooltip();
 }
 
-function hideTooltip() {
+export function hideTooltip() {
   $('tip').hidden = true;
   $('ring').setAttribute('visibility', 'hidden');
 }
 
 /**
- * Shows the tooltip for a clicked dot, or hides it when clicking elsewhere on the chart.
- * @param {Element} clicked
+ * Shows the tooltip for the dot under the mouse (or tapped), or hides it anywhere else on the chart.
+ * @param {Element} pointed
  */
-export function updateTooltip(clicked) {
-  if (!clicked.classList.contains('hit')) return hideTooltip();
-  const target = /** @type {SVGElement} */ (clicked);
+export function updateTooltip(pointed) {
+  if (!pointed.classList.contains('hit')) return hideTooltip();
+  const target = /** @type {SVGElement} */ (pointed);
 
   const ring = $('ring'), tip = $('tip');
   ring.setAttribute('cx', target.getAttribute('cx') ?? '');

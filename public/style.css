@@ -54,7 +54,13 @@ select {
   border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
 }
 select.full { width: 100%; margin-bottom: 10px; }
-#compareWrap select.full { margin-bottom: 12px; }
+/* "By party": the pickers and the Bars/Graph switch in one row */
+.party-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+.party-controls .field { flex: 1 1 220px; min-width: 0; }
+.party-controls select.full { margin-bottom: 0; }
+.party-controls .tabs.small { margin-bottom: 0; }
+.party-controls .tabs button { padding: 0 16px; font-size: 1.05rem; }
+.party-controls select, .party-controls .tabs button { height: 48px; }   /* boxes and buttons line up */
 button {
   font-size: 1.1rem; width: 48px; border-radius: 10px; border: 1px solid var(--line);
   background: var(--bg); color: var(--text); cursor: pointer;
