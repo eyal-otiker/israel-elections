@@ -28,14 +28,28 @@ export function showElection(index) {
   setText('registeredVoters', e.registeredVoters);
   setText('didNotVote', didNotVote(e));
 
-  const maxMandates = e.mandates[0].mandates;
-  $('mandateBars').replaceChildren(...e.mandates.map(s =>
+  const results = byMandatesThenVotes(e);
+  const maxMandates = results[0].mandates;
+  $('mandateBars').replaceChildren(...results.map(s =>
     mandateBar({ label: s.party, mandates: s.mandates, maxMandates })));
   $('partialNote').hidden = !e.partial;
   setText('partialMandates', sum(e.mandates, 'mandates'));
 
   showThreshold(e);
   showMandateCalculation(e);
+}
+
+/**
+ * The results, most mandates first; lists with the same mandates are ordered by votes
+ * (when the election has vote counts), otherwise they keep the order in the data.
+ * @param {Election} e
+ */
+function byMandatesThenVotes(e) {
+  /** @type {Record<string, number>} */
+  const votes = {};
+  for (const l of e.counting?.lists || []) votes[l.party] = l.votes;
+  return e.mandates.slice().sort((a, b) =>
+    b.mandates - a.mandates || (votes[b.party] ?? 0) - (votes[a.party] ?? 0));
 }
 
 /**
