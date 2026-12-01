@@ -17,7 +17,10 @@ written into the page itself.
 | `public/js/main.js` | Entry point: loads the data, fills the pickers, connects the buttons |
 | `public/js/election-view.js` | The "By election" view |
 | `public/js/party-view.js` | The "By party" view (bars and graph) |
-| `public/js/bader-ofer.js` | The seat calculation (Bader-Ofer method) |
+| `public/js/bader-ofer.js` | The seat calculation: Bader-Ofer (1973 on) and Hagenbach-Bischoff (1949) |
+| `public/js/largest-remainder.js` | The seat calculation used from 1951 to 1969 |
+| `public/js/units.js` | Steps every seat calculation shares (lists, agreement pairs) |
+| `public/js/types.js` | Shared data types (JSDoc only) |
 | `public/js/format.js` | Number/date formatting and election rules |
 | `public/js/dom.js` | Helpers that fill the page from the templates |
 | `public/js/state.js` | Data shared by the views |
@@ -45,15 +48,15 @@ Keep the connection string on the server only. Never put it in the HTML.
 
 ```
 { _id: 25, knesset: 25, date: "November 1, 2022", turnout: "70.6%",
-  validVotes: "4,763,964", registeredVoters: "6,788,804", outcome: "...", partial: false,
+  validVotes: "4,763,964", registeredVoters: "6,788,804", partial: false,
   seats: [ { party: "Likud", seats: 32 }, ... ],
-  blocs: [ { name: "Netanyahu bloc", seats: 53 }, ... ],   // optional: shown as "Bloc math"
-  counting: {                       // only for elections with full vote data
+  counting: {                       // the vote counts behind the seat calculation
+    method: "largest-remainder",    // optional: "hagenbach-bischoff" (1949), "largest-remainder" (1951–1969);
+                                    //   left out = Bader-Ofer (1973 on)
     validVotes: 4764742,
     lists: [ { party: "Likud", votes: 1115336 }, ... ],   // lists that passed the threshold
+                                    //   (add candidates: 1 when a list had fewer candidates than seats won)
     agreements: [ ["Likud", "Religious Zionism"], ... ],  // surplus-vote agreements
-    missedThreshold: [ { party: "Yachad", votes: 125158 }, ... ],  // optional: each list under the threshold
-    missedThresholdNote: "...",
     note: "...", source: "..." } }
 ```
 
@@ -71,5 +74,5 @@ Keep the connection string on the server only. Never put it in the HTML.
 3. `npm run build:offline` to refresh the offline copy.
 
 `counting` is what drives the three-level seat calculation and the "votes under the threshold"
-figures. The page works them out from `counting.lists`, `counting.agreements` and
+total. The page works them out from `counting.lists`, `counting.agreements` and
 `counting.validVotes`, so nothing else needs to be calculated by hand.

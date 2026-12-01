@@ -6,7 +6,6 @@
     "turnout": "78.0%",
     "validVotes": "5,691,426",
     "registeredVoters": "7,331,981",
-    "outcome": "No bloc reached 61 seats: Netanyahu bloc 53, opposition 48, Arab parties 19. President Herzog gave Gadi Eisenkot (Yashar) the first mandate to form a government.",
     "partial": false,
     "seats": [
       {
@@ -126,21 +125,7 @@
       ],
       "note": "A JFeed article on the committee’s calculation says three seats were left after full mandates; recalculating from the vote counts gives five (seats 116–120), and the result matches the official seats. Otzma Yehudit had no agreement.",
       "source": "Votes: Israel Democracy Institute (Central Elections Committee figures). Agreements: Jerusalem Post, Times of Israel and Political.org."
-    },
-    "blocs": [
-      {
-        "name": "Netanyahu bloc",
-        "seats": 53
-      },
-      {
-        "name": "opposition",
-        "seats": 48
-      },
-      {
-        "name": "Arab parties",
-        "seats": 19
-      }
-    ]
+    }
   },
   {
     "_id": 25,
@@ -149,7 +134,6 @@
     "turnout": "70.6%",
     "validVotes": "4,763,964",
     "registeredVoters": "6,788,804",
-    "outcome": "Benjamin Netanyahu (Likud) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -270,7 +254,6 @@
     "turnout": "67.4%",
     "validVotes": "4,410,052",
     "registeredVoters": "6,578,084",
-    "outcome": "Naftali Bennett (Yamina) led a coalition, with Yair Lapid (Yesh Atid) taking over under a rotation deal.",
     "partial": false,
     "seats": [
       {
@@ -415,7 +398,6 @@
     "turnout": "71.5%",
     "validVotes": "4,590,062",
     "registeredVoters": "6,453,255",
-    "outcome": "Unity government: Benjamin Netanyahu (Likud) with Benny Gantz (Blue and White).",
     "partial": false,
     "seats": [
       {
@@ -511,7 +493,6 @@
     "turnout": "69.8%",
     "validVotes": "4,436,806",
     "registeredVoters": "6,394,030",
-    "outcome": "No government formed; new election called.",
     "partial": false,
     "seats": [
       {
@@ -620,7 +601,6 @@
     "turnout": "68.5%",
     "validVotes": "4,309,270",
     "registeredVoters": "6,339,729",
-    "outcome": "No government formed; new election called.",
     "partial": false,
     "seats": [
       {
@@ -745,7 +725,6 @@
     "turnout": "72.3%",
     "validVotes": "4,210,884",
     "registeredVoters": "5,881,696",
-    "outcome": "Benjamin Netanyahu (Likud) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -862,7 +841,6 @@
     "turnout": "67.8%",
     "validVotes": "3,792,742",
     "registeredVoters": "5,656,705",
-    "outcome": "Benjamin Netanyahu (Likud–Yisrael Beiteinu) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -999,7 +977,6 @@
     "turnout": "64.7%",
     "validVotes": "3,373,490",
     "registeredVoters": "5,278,985",
-    "outcome": "Benjamin Netanyahu (Likud, 27 seats) formed the government although Kadima won the most seats.",
     "partial": false,
     "seats": [
       {
@@ -1147,7 +1124,6 @@
     "turnout": "63.5%",
     "validVotes": "3,137,064",
     "registeredVoters": "5,014,622",
-    "outcome": "Ehud Olmert (Kadima) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -1279,7 +1255,6 @@
     "turnout": "67.8%",
     "validVotes": "3,148,364",
     "registeredVoters": "4,720,075",
-    "outcome": "Ariel Sharon (Likud) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -1427,7 +1402,6 @@
     "turnout": "78.7%",
     "validVotes": "3,309,416",
     "registeredVoters": "4,285,428",
-    "outcome": "Ehud Barak (One Israel) won the direct vote for prime minister.",
     "partial": false,
     "seats": [
       {
@@ -1603,7 +1577,6 @@
     "turnout": "79.3%",
     "validVotes": "3,052,130",
     "registeredVoters": "3,933,250",
-    "outcome": "Benjamin Netanyahu (Likud, 32 seats) won the direct vote for prime minister; Labor won the most Knesset seats.",
     "partial": false,
     "seats": [
       {
@@ -1735,7 +1708,6 @@
     "turnout": "77.4%",
     "validVotes": "2,616,841",
     "registeredVoters": "3,409,015",
-    "outcome": "Yitzhak Rabin (Labor) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -1860,7 +1832,6 @@
     "turnout": "79.7%",
     "validVotes": "2,283,123",
     "registeredVoters": "2,894,267",
-    "outcome": "Yitzhak Shamir (Likud) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2020,7 +1991,6 @@
     "turnout": "78.8%",
     "validVotes": "2,073,321",
     "registeredVoters": "2,654,613",
-    "outcome": "Unity government with a rotating premiership: Shimon Peres (Alignment), then Yitzhak Shamir (Likud).",
     "partial": false,
     "seats": [
       {
@@ -2176,7 +2146,6 @@
     "turnout": "77.8%",
     "validVotes": "1,937,366",
     "registeredVoters": "2,490,014",
-    "outcome": "Menachem Begin (Likud) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2289,7 +2258,6 @@
     "turnout": "79.2%",
     "validVotes": "1,747,820",
     "registeredVoters": "2,236,293",
-    "outcome": "Menachem Begin (Likud) formed the first government not led by the Labor movement.",
     "partial": false,
     "seats": [
       {
@@ -2439,7 +2407,6 @@
     "turnout": "78.6%",
     "validVotes": "1,566,855",
     "registeredVoters": "2,037,478",
-    "outcome": "Golda Meir (Alignment) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2564,7 +2531,6 @@
     "turnout": "81.2%",
     "validVotes": "1,367,743",
     "registeredVoters": "1,758,685",
-    "outcome": "Golda Meir (Alignment) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2694,7 +2660,6 @@
     "turnout": "83.0%",
     "validVotes": "1,206,728",
     "registeredVoters": "1,499,988",
-    "outcome": "Levi Eshkol (Alignment) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2828,7 +2793,6 @@
     "turnout": "81.4%",
     "validVotes": "1,006,964",
     "registeredVoters": "1,274,280",
-    "outcome": "David Ben-Gurion (Mapai) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -2950,7 +2914,6 @@
     "turnout": "81.6%",
     "validVotes": "969,337",
     "registeredVoters": "1,218,724",
-    "outcome": "David Ben-Gurion (Mapai) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -3080,7 +3043,6 @@
     "turnout": "82.8%",
     "validVotes": "853,219",
     "registeredVoters": "1,057,609",
-    "outcome": "David Ben-Gurion (Mapai) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -3218,7 +3180,6 @@
     "turnout": "75.2%",
     "validVotes": "687,492",
     "registeredVoters": "924,885",
-    "outcome": "David Ben-Gurion (Mapai) formed the government.",
     "partial": false,
     "seats": [
       {
@@ -3364,7 +3325,6 @@
     "turnout": "86.9%",
     "validVotes": "434,684",
     "registeredVoters": "506,567",
-    "outcome": "David Ben-Gurion (Mapai) formed the government.",
     "partial": false,
     "seats": [
       {

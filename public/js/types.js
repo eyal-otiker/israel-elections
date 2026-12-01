@@ -10,15 +10,12 @@
  * @property {string} turnout           e.g. "70.6%"
  * @property {string} validVotes        e.g. "4,763,964"
  * @property {string} registeredVoters  e.g. "6,788,804", or "—" when unknown
- * @property {string} outcome
  * @property {boolean} partial          true when not all seats are listed
  * @property {Seat[]} seats             Largest party first
- * @property {Bloc[]} [blocs]
  * @property {Counting} [counting]      Full vote counts, for the seat calculation
  */
 
 /** @typedef {{ party: string, seats: number }} Seat */
-/** @typedef {{ name: string, seats: number }} Bloc */
 /**
  * @typedef {object} ListVotes
  * @property {string} party
