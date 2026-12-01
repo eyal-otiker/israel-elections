@@ -57,7 +57,6 @@ export function labelRow(label, value) {
  * @property {string | null} [list]         Small text under the label
  * @property {number} seats
  * @property {number} maxSeats              The longest bar's seats
- * @property {boolean} [first]              Colour it as the largest party
  * @property {number} [electionIndex]       Makes the row a link to that election
  */
 
@@ -65,7 +64,7 @@ export function labelRow(label, value) {
  * One horizontal seat bar.
  * @param {SeatBarOptions} options
  */
-export function seatBar({ label, list, seats, maxSeats, first = false, electionIndex }) {
+export function seatBar({ label, list, seats, maxSeats, electionIndex }) {
   const bar = fromTemplate('barTemplate');
   find(bar, '.bar-label').textContent = label;
   if (list) {
@@ -76,7 +75,6 @@ export function seatBar({ label, list, seats, maxSeats, first = false, electionI
   find(bar, '.fill').style.width = (seats / maxSeats * 100) + '%';
   find(bar, '.bar-seats').textContent = String(seats);
   find(bar, '.bar-percent').textContent = seatPercent(seats) + '%';
-  bar.classList.toggle('first', first);
   if (electionIndex !== undefined) {
     bar.classList.add('link');
     bar.dataset.i = String(electionIndex);

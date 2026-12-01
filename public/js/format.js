@@ -1,7 +1,6 @@
 // Numbers, dates and election rules. No page access here.
 
 export const TOTAL_SEATS = 120;
-export const MAJORITY = 61;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
   'August', 'September', 'October', 'November', 'December'];
 

@@ -1,11 +1,10 @@
 // The "By election" view: one election's results and calculations.
-import { TOTAL_SEATS, MAJORITY, whole, twoDecimals, seatPercent, parseCount, sum, ordinal, thresholdPercent, highest } from './format.js';
+import { TOTAL_SEATS, whole, twoDecimals, parseCount, sum, ordinal, thresholdPercent } from './format.js';
 import { $, $select, $button, setText, labelRow, seatBar } from './dom.js';
 import { baderOfer } from './bader-ofer.js';
 import { state } from './state.js';
 
 /** @typedef {import('./types.js').Election} Election */
-/** @typedef {import('./types.js').Bloc} Bloc */
 
 /**
  * Shows one election.
@@ -23,11 +22,10 @@ export function showElection(index) {
   setText('turnout', e.turnout);
   setText('validVotes', e.validVotes);
   setText('registeredVoters', e.registeredVoters);
-  setText('outcome', e.outcome);
 
   const maxSeats = e.seats[0].seats;
-  $('seatBars').replaceChildren(...e.seats.map((s, i) =>
-    seatBar({ label: s.party, seats: s.seats, maxSeats, first: i === 0 })));
+  $('seatBars').replaceChildren(...e.seats.map(s =>
+    seatBar({ label: s.party, seats: s.seats, maxSeats })));
   $('partialNote').hidden = !e.partial;
   setText('partialSeats', sum(e.seats, 'seats'));
 
@@ -67,40 +65,21 @@ function showThreshold(e) {
   setText('thresholdNote', noteText);
 }
 
-// "Calculations": quick facts worked out from the seats and the totals.
+// "Calculations": quick facts worked out from the totals.
 // (The threshold, valid votes and seat totals are shown elsewhere on the page, so not here.)
 /** @param {Election} e */
 function showSummary(e) {
   const validVotes = parseCount(e.validVotes);
   const registered = e.registeredVoters === '—' ? 0 : parseCount(e.registeredVoters);
   const turnout = parseFloat(e.turnout);
-  const [first, second] = e.seats;
   /** @type {HTMLElement[]} */
   const rows = [];
 
-  rows.push(labelRow('Largest party', `${first.party} — ${first.seats} seats (${seatPercent(first.seats)}% of the Knesset)`));
-  rows.push(labelRow('Majority needed', `61 seats; the largest party was ${first.seats >= MAJORITY ? 'above it' : (MAJORITY - first.seats) + ' short'}`));
-  rows.push(labelRow('Lead over second place', first.seats === second.seats
-    ? `Tie at ${first.seats} seats (${first.party} and ${second.party})`
-    : `${first.seats - second.seats} seats (${first.party} ${first.seats} vs ${second.party} ${second.seats})`));
   // With full vote counts, the exact votes per seat is in "How the seats were calculated".
   if (validVotes && !e.counting) rows.push(labelRow('Votes per seat', `about ${whole(validVotes / TOTAL_SEATS)} (valid votes ÷ 120)`));
   if (registered) rows.push(labelRow('Eligible voters who did not vote', 'about ' + whole(registered * (1 - turnout / 100))));
-  if (e.blocs) rows.push(labelRow('Bloc math', blocMath(e.blocs)));
 
   $('summaryRows').replaceChildren(...rows);
-}
-
-/**
- * e.g. "53 + 48 + 19 = 120; the Netanyahu bloc was 8 short of 61"
- * @param {Bloc[]} blocs
- */
-function blocMath(blocs) {
-  const biggest = highest(blocs, 'seats');
-  const verdict = biggest.seats >= MAJORITY
-    ? `the ${biggest.name} had a majority`
-    : `the ${biggest.name} was ${MAJORITY - biggest.seats} short of 61`;
-  return `${blocs.map(b => b.seats).join(' + ')} = ${sum(blocs, 'seats')}; ${verdict}`;
 }
 
 // "How the seats were calculated": the full calculation if there are vote counts,

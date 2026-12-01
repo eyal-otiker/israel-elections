@@ -37,7 +37,6 @@
       <div class="stat"><b id="validVotes"></b><span>Valid votes</span></div>
       <div class="stat"><b id="registeredVoters"></b><span>Registered voters</span></div>
     </div>
-    <div class="outcome" id="outcome"></div>
 
     <h3>Seats won (out of 120)</h3>
     <div id="seatBars"></div>
@@ -47,20 +46,24 @@
     <div id="thresholdRows"></div>
     <p class="note" id="thresholdNote"></p>
 
-    <h3 class="section">Calculations</h3>
-    <div id="summaryRows"></div>
+    <!-- The calculation sections open and close on click; closed when the page loads. -->
+    <details class="fold">
+      <summary><h3>Calculations</h3></summary>
+      <div id="summaryRows"></div>
+    </details>
 
-    <h3 class="section levels">How the seats were calculated</h3>
+    <details class="fold">
+      <summary><h3>How the seats were calculated</h3></summary>
     <!-- Elections with vote counts: the full Bader-Ofer calculation -->
     <div id="levelsCounted">
-      <div class="lvl"><b>1. Full mandates</b><div id="level1Rows"></div></div>
-      <div class="lvl">
-        <b>2. Surplus seats by surplus-vote agreements</b>
+      <details class="lvl"><summary><b>1. Full mandates</b></summary><div id="level1Rows"></div></details>
+      <details class="lvl">
+        <summary><b>2. Surplus seats by surplus-vote agreements</b></summary>
         <p>Each agreement pair counts as one list: votes ÷ (seats held + 1). The highest bid wins each seat.</p>
         <p id="agreements"></p>
         <div id="level2Rows"></div>
-      </div>
-      <div class="lvl"><b>3. Separating the parties from the agreements</b><div id="level3Rows"></div></div>
+      </details>
+      <details class="lvl"><summary><b>3. Separating the parties from the agreements</b></summary><div id="level3Rows"></div></details>
       <p class="note">
         <span id="countingNote"></span>
         The page repeats the Bader-Ofer calculation from the vote counts; <span id="matchResult"></span>
@@ -69,11 +72,12 @@
     </div>
     <!-- Elections without vote counts: how the method works -->
     <div id="levelsGeneric">
-      <div class="lvl"><b>1. Full mandates</b><p>Each list’s votes ÷ votes per seat; the whole number is its full mandates.</p></div>
-      <div class="lvl"><b>2. Surplus seats by surplus-vote agreements</b><p>Remaining seats go one at a time to the list or agreement pair with the highest votes ÷ (seats held + 1).</p></div>
-      <div class="lvl"><b>3. Separating the parties from the agreements</b><p>A pair’s seats are divided between its two parties by the same method.</p></div>
+      <details class="lvl"><summary><b>1. Full mandates</b></summary><p>Each list’s votes ÷ votes per seat; the whole number is its full mandates.</p></details>
+      <details class="lvl"><summary><b>2. Surplus seats by surplus-vote agreements</b></summary><p>Remaining seats go one at a time to the list or agreement pair with the highest votes ÷ (seats held + 1).</p></details>
+      <details class="lvl"><summary><b>3. Separating the parties from the agreements</b></summary><p>A pair’s seats are divided between its two parties by the same method.</p></details>
       <p class="note">Figures for this election are not added yet.<span id="preBaderOfer"> This election is before the Bader-Ofer law, so these levels may not apply to it.</span></p>
     </div>
+    </details>
   </div>
 
   <!-- ================= "By party" view ================= -->
